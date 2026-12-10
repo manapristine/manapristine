@@ -935,7 +935,6 @@
               <tr>
                 <th>Month</th>
                 <th>Water (L)</th>
-                <th>Common Water (L)</th>
                 <th>Total Water (L)</th>
                 <th>Meters</th>
                 <th>Meter Rent</th>
@@ -1533,12 +1532,11 @@
       const breakdownBody = document.getElementById("breakdown-body");
       breakdownBody.innerHTML = "";
       const breakdown = report.expense_breakdown || [];
-      let tWater = 0, tCommon = 0, tFresh = 0, tMeterRent = 0, tWaterExp = 0;
+      let tWater = 0, tFresh = 0, tMeterRent = 0, tWaterExp = 0;
       let tFixed = 0, tParking = 0, tClub = 0, tShift = 0, tGym = 0, tAccounts = 0, tAnnual = 0, tLateFee = 0, tTotal = 0;
       for (const b of breakdown) {
         if (b.total_expense === undefined || b.total_expense === null) continue;
         tWater += Number(b.water_used_litres || 0);
-        tCommon += Number(b.common_area_water_litres || 0);
         tFresh += Number(b.total_fresh_water_consumed_litres || 0);
         tMeterRent += Number(b.meter_rent || 0);
         tWaterExp += Number(b.total_water_expense || 0);
@@ -1555,7 +1553,6 @@
         tr.innerHTML = `
           <td>${esc(b.month)}</td>
           <td>${Number(b.water_used_litres || 0).toLocaleString("en-IN")}</td>
-          <td>${Number(b.common_area_water_litres || 0).toLocaleString("en-IN")}</td>
           <td>${Number(b.total_fresh_water_consumed_litres || 0).toLocaleString("en-IN")}</td>
           <td>${Number(b.num_meters || 0)}</td>
           <td>${formatAmount(b.meter_rent)}</td>
@@ -1577,7 +1574,6 @@
       totalRow2.innerHTML = `
         <td>Total</td>
         <td>${tWater.toLocaleString("en-IN")}</td>
-        <td>${tCommon.toLocaleString("en-IN")}</td>
         <td>${tFresh.toLocaleString("en-IN")}</td>
         <td></td>
         <td>${formatAmount(tMeterRent)}</td>

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T00:28:56",
+  "generated_at": "2026-12-11T00:52:43",
   "financial_year": "2026-27",
   "cutoff_date": "2026-11-30",
   "sheet": "INCOME-EXPENSE-CYCLES",
@@ -7529,7 +7529,7 @@
           "collection": 0.0,
           "expense": 14390.620754822452,
           "late_fee": 8500.0,
-          "late_fee_reason": "Missed",
+          "late_fee_reason": "missed & watersoft",
           "net_collection_minus_expense": -22890.620754822452
         },
         {
@@ -7730,7 +7730,7 @@
           "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 8500.0,
-          "late_fee_reason": "Missed",
+          "late_fee_reason": "missed & watersoft",
           "total_expense": 14390.620754822452
         },
         {
@@ -11789,7 +11789,7 @@
           "collection": 0.0,
           "expense": 16046.96563335116,
           "late_fee": 10000.0,
-          "late_fee_reason": "Missed",
+          "late_fee_reason": "missed & watersoft & garb",
           "net_collection_minus_expense": -26046.96563335116
         },
         {
@@ -11990,7 +11990,7 @@
           "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 10000.0,
-          "late_fee_reason": "Missed",
+          "late_fee_reason": "missed & watersoft & garb",
           "total_expense": 16046.96563335116
         },
         {
@@ -14629,7 +14629,7 @@
           "collection": 8000.0,
           "expense": 13392.601997657297,
           "late_fee": 7500.0,
-          "late_fee_reason": "-",
+          "late_fee_reason": "watersoft",
           "net_collection_minus_expense": -12892.601997657297
         },
         {
@@ -14830,7 +14830,7 @@
           "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 7500.0,
-          "late_fee_reason": "",
+          "late_fee_reason": "watersoft",
           "total_expense": 13392.601997657297
         },
         {
@@ -21374,7 +21374,7 @@
           "collection": 0.0,
           "expense": 13587.626139711745,
           "late_fee": 7500.0,
-          "late_fee_reason": "-",
+          "late_fee_reason": "watersoft",
           "net_collection_minus_expense": -21087.626139711745
         },
         {
@@ -21575,7 +21575,7 @@
           "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 7500.0,
-          "late_fee_reason": "",
+          "late_fee_reason": "watersoft",
           "total_expense": 13587.626139711745
         },
         {
