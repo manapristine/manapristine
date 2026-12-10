@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-10T17:41:25",
+  "generated_at": "2026-12-11T00:28:56",
   "financial_year": "2026-27",
-  "cutoff_date": "2026-10-31",
+  "cutoff_date": "2026-11-30",
   "sheet": "INCOME-EXPENSE-CYCLES",
   "report_count": 64,
   "reports": [
@@ -71,11 +71,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8705.0,
+          "expense": 6858.592964383357,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 1846.407035616643
         },
         {
           "month": "Dec 2026",
@@ -111,11 +111,11 @@
         }
       ],
       "totals": {
-        "collection": 44362.18,
-        "expense": 43624.833284636785,
+        "collection": 53067.18,
+        "expense": 50483.42624902014,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 737.3467153632155,
-        "closing_balance": -8705.359522043895
+        "net_collection_minus_expense": 2583.7537509798567,
+        "closing_balance": -6858.9524864272535
       },
       "expense_breakdown": [
         {
@@ -260,23 +260,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 10755.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 10755.5,
+          "water_expense": 968.6026050083565,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1345.4992143833565,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6858.592964383357
         },
         {
           "month": "Dec 2026",
@@ -427,10 +427,10 @@
         {
           "month": "Nov 2026",
           "collection": 0.0,
-          "expense": 0.0,
-          "late_fee": 0.0,
-          "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "expense": 7655.387296633802,
+          "late_fee": 1000.0,
+          "late_fee_reason": "Missed",
+          "net_collection_minus_expense": -8655.387296633802
         },
         {
           "month": "Dec 2026",
@@ -467,10 +467,10 @@
       ],
       "totals": {
         "collection": 16500.0,
-        "expense": 50872.09055317122,
-        "late_fee": 3000.0,
-        "net_collection_minus_expense": -37372.09055317122,
-        "closing_balance": -34766.57258290045
+        "expense": 58527.47784980502,
+        "late_fee": 4000.0,
+        "net_collection_minus_expense": -46027.47784980502,
+        "closing_balance": -43421.95987953425
       },
       "expense_breakdown": [
         {
@@ -615,23 +615,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 7125.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 7125.5,
+          "water_expense": 641.6975372588018,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1142.2935466338017,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
-          "late_fee": 0.0,
-          "late_fee_reason": "",
-          "total_expense": 0.0
+          "late_fee": 1000.0,
+          "late_fee_reason": "Missed",
+          "total_expense": 7655.387296633802
         },
         {
           "month": "Dec 2026",
@@ -781,11 +781,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 6000.0,
+          "expense": 7888.180152888723,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": -1888.1801528887227
         },
         {
           "month": "Dec 2026",
@@ -821,11 +821,11 @@
         }
       ],
       "totals": {
-        "collection": 59273.81,
-        "expense": 54006.938172371585,
+        "collection": 65273.81,
+        "expense": 61895.11832526031,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 5266.871827628413,
-        "closing_balance": -1370.3869933870956
+        "net_collection_minus_expense": 3378.69167473969,
+        "closing_balance": -3258.5671462758182
       },
       "expense_breakdown": [
         {
@@ -970,23 +970,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 12486.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 12486.5,
+          "water_expense": 1124.4903935137224,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1625.0864028887222,
+          "fixed_expense": 5513.09375,
           "parking_fee": 750.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 7888.180152888723
         },
         {
           "month": "Dec 2026",
@@ -1136,11 +1136,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8877.0,
+          "expense": 6319.83680560492,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2557.1631943950797
         },
         {
           "month": "Dec 2026",
@@ -1176,11 +1176,11 @@
         }
       ],
       "totals": {
-        "collection": 43454.0,
-        "expense": 45695.42180132643,
+        "collection": 52331.0,
+        "expense": 52015.258606931355,
         "late_fee": 1000.0,
-        "net_collection_minus_expense": -3241.4218013264326,
-        "closing_balance": -8876.64368323276
+        "net_collection_minus_expense": -684.2586069313547,
+        "closing_balance": -6319.480488837682
       },
       "expense_breakdown": [
         {
@@ -1325,23 +1325,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 3399.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 3399.5,
+          "water_expense": 306.1470462299203,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 806.7430556049203,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6319.83680560492
         },
         {
           "month": "Dec 2026",
@@ -1491,11 +1491,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8680.0,
+          "expense": 6224.865426710185,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2455.1345732898153
         },
         {
           "month": "Dec 2026",
@@ -1531,11 +1531,11 @@
         }
       ],
       "totals": {
-        "collection": 40104.03,
-        "expense": 43428.2902378063,
+        "collection": 48784.03,
+        "expense": 49653.15566451648,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -3324.260237806302,
-        "closing_balance": -8679.144395515592
+        "net_collection_minus_expense": -869.1256645164831,
+        "closing_balance": -6224.009822225773
       },
       "expense_breakdown": [
         {
@@ -1680,23 +1680,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 3718.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 3718.5,
+          "water_expense": 334.8750673351842,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 711.7716767101842,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6224.865426710185
         },
         {
           "month": "Dec 2026",
@@ -1846,11 +1846,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 15633.33,
+          "expense": 5889.9903593750005,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 9743.339640625
         },
         {
           "month": "Dec 2026",
@@ -1886,11 +1886,11 @@
         }
       ],
       "totals": {
-        "collection": 40610.03,
-        "expense": 45649.34005057633,
+        "collection": 56243.36,
+        "expense": 51539.330409951326,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -5039.310050576329,
-        "closing_balance": -15633.326794288949
+        "net_collection_minus_expense": 4704.029590048674,
+        "closing_balance": -5889.987153663946
       },
       "expense_breakdown": [
         {
@@ -2042,16 +2042,16 @@
           "num_meters": 3.0,
           "meter_rent": 371.0982,
           "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 5889.9903593750005
         },
         {
           "month": "Dec 2026",
@@ -2201,11 +2201,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9118.04,
+          "expense": 6669.168662942729,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2448.8713370572723
         },
         {
           "month": "Dec 2026",
@@ -2241,11 +2241,11 @@
         }
       ],
       "totals": {
-        "collection": 45026.54,
-        "expense": 46970.82178242113,
+        "collection": 54144.58,
+        "expense": 53639.99044536386,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -1944.2817824211306,
-        "closing_balance": -9118.036876008067
+        "net_collection_minus_expense": 504.58955463614257,
+        "closing_balance": -6669.165538950794
       },
       "expense_breakdown": [
         {
@@ -2390,23 +2390,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 324.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 324.0,
+          "water_expense": 29.178303567728836,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 406.0749129427289,
+          "fixed_expense": 5513.09375,
           "parking_fee": 750.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6669.168662942729
         },
         {
           "month": "Dec 2026",
@@ -2556,11 +2556,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 4973.0,
+          "expense": 6189.96853586915,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": -1216.9685358691504
         },
         {
           "month": "Dec 2026",
@@ -2596,11 +2596,11 @@
         }
       ],
       "totals": {
-        "collection": 35439.08,
-        "expense": 42067.30589380741,
+        "collection": 40412.08,
+        "expense": 48257.27442967656,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -6628.225893807408,
-        "closing_balance": -8593.725180907655
+        "net_collection_minus_expense": -7845.194429676558,
+        "closing_balance": -9810.693716776805
       },
       "expense_breakdown": [
         {
@@ -2745,23 +2745,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 3331.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 3331.0,
+          "water_expense": 299.9781764941505,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 676.8747858691505,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6189.96853586915
         },
         {
           "month": "Dec 2026",
@@ -2911,11 +2911,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8657.0,
+          "expense": 6180.924665934483,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2476.0753340655174
         },
         {
           "month": "Dec 2026",
@@ -2951,11 +2951,11 @@
         }
       ],
       "totals": {
-        "collection": 34847.0,
-        "expense": 42906.26622268331,
+        "collection": 43504.0,
+        "expense": 49087.1908886178,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -8059.266222683313,
-        "closing_balance": -8656.523815307737
+        "net_collection_minus_expense": -5583.190888617799,
+        "closing_balance": -6180.448481242223
       },
       "expense_breakdown": [
         {
@@ -3100,23 +3100,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 1857.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 1857.0,
+          "water_expense": 167.23490655948285,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 667.8309159344828,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6180.924665934483
         },
         {
           "month": "Dec 2026",
@@ -3267,10 +3267,10 @@
         {
           "month": "Nov 2026",
           "collection": 0.0,
-          "expense": 0.0,
+          "expense": 6572.30337474814,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": -6572.30337474814
         },
         {
           "month": "Dec 2026",
@@ -3307,10 +3307,10 @@
       ],
       "totals": {
         "collection": 65756.0,
-        "expense": 47148.84679382438,
+        "expense": 53721.150168572516,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 18607.153206175622,
-        "closing_balance": -9215.372388633237
+        "net_collection_minus_expense": 12034.849831427484,
+        "closing_balance": -15787.675763381376
       },
       "expense_breakdown": [
         {
@@ -3455,23 +3455,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 7576.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 7576.5,
+          "water_expense": 682.3130153731405,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1059.2096247481404,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6572.30337474814
         },
         {
           "month": "Dec 2026",
@@ -3621,11 +3621,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8438.0,
+          "expense": 6054.253401682214,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2383.7465983177863
         },
         {
           "month": "Dec 2026",
@@ -3661,11 +3661,11 @@
         }
       ],
       "totals": {
-        "collection": 33484.0,
-        "expense": 41361.821625035656,
+        "collection": 41922.0,
+        "expense": 47416.07502671787,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -7877.821625035656,
-        "closing_balance": -8437.789084994132
+        "net_collection_minus_expense": -5494.075026717866,
+        "closing_balance": -6054.042486676342
       },
       "expense_breakdown": [
         {
@@ -3810,23 +3810,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 1824.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 1824.0,
+          "water_expense": 164.26304230721416,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 541.1596516822142,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6054.253401682214
         },
         {
           "month": "Dec 2026",
@@ -3976,11 +3976,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8564.0,
+          "expense": 6513.316372165232,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2050.6836278347682
         },
         {
           "month": "Dec 2026",
@@ -4016,11 +4016,11 @@
         }
       ],
       "totals": {
-        "collection": 35904.58,
-        "expense": 43112.185984336174,
+        "collection": 44468.58,
+        "expense": 49625.502356501405,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -7207.605984336173,
-        "closing_balance": -8563.997757262783
+        "net_collection_minus_expense": -5156.922356501404,
+        "closing_balance": -6513.314129428014
       },
       "expense_breakdown": [
         {
@@ -4165,23 +4165,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 6921.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 6921.5,
+          "water_expense": 623.326012790232,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1000.222622165232,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6513.316372165232
         },
         {
           "month": "Dec 2026",
@@ -4331,11 +4331,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8488.37,
+          "expense": 6016.886764858501,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2471.4832351415
         },
         {
           "month": "Dec 2026",
@@ -4371,11 +4371,11 @@
         }
       ],
       "totals": {
-        "collection": 38086.299999999996,
-        "expense": 44728.39600547851,
+        "collection": 46574.67,
+        "expense": 50745.28277033701,
         "late_fee": 1000.0,
-        "net_collection_minus_expense": -7642.096005478517,
-        "closing_balance": -8488.376862620971
+        "net_collection_minus_expense": -5170.612770337015,
+        "closing_balance": -6016.893627479469
       },
       "expense_breakdown": [
         {
@@ -4520,23 +4520,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 35.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 35.5,
+          "water_expense": 3.197005483501153,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 503.7930148585011,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6016.886764858501
         },
         {
           "month": "Dec 2026",
@@ -4686,11 +4686,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8650.0,
+          "expense": 7185.189641970063,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 1464.8103580299367
         },
         {
           "month": "Dec 2026",
@@ -4726,11 +4726,11 @@
         }
       ],
       "totals": {
-        "collection": 36707.0,
-        "expense": 44574.82913143789,
+        "collection": 45357.0,
+        "expense": 51760.01877340795,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -7867.829131437888,
-        "closing_balance": -20742.087601794236
+        "net_collection_minus_expense": -6403.018773407952,
+        "closing_balance": -19277.2772437643
       },
       "expense_breakdown": [
         {
@@ -4875,23 +4875,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 13008.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 13008.5,
+          "water_expense": 1171.4998825950636,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1672.0958919700633,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 7185.189641970063
         },
         {
           "month": "Dec 2026",
@@ -4977,7 +4977,7 @@
     },
     {
       "flat": "F15",
-      "owner_name": "Senthil.Vijayaragavan",
+      "owner_name": "Malini Subramaniam",
       "email": "senthil.web@gmail.com",
       "sheet_email": "senthil.web@gmail.com",
       "occupant": "Soumya K",
@@ -5041,11 +5041,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9586.0,
+          "expense": 7135.578045124803,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2450.421954875197
         },
         {
           "month": "Dec 2026",
@@ -5081,11 +5081,11 @@
         }
       ],
       "totals": {
-        "collection": 38340.0,
-        "expense": 49569.00618308493,
+        "collection": 47926.0,
+        "expense": 56704.58422820973,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -11229.00618308493,
-        "closing_balance": -11651.407175397922
+        "net_collection_minus_expense": -8778.58422820973,
+        "closing_balance": -9200.985220522722
       },
       "expense_breakdown": [
         {
@@ -5230,23 +5230,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 4129.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 4129.5,
+          "water_expense": 371.8882857498032,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 872.4842951248031,
+          "fixed_expense": 5513.09375,
           "parking_fee": 750.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 7135.578045124803
         },
         {
           "month": "Dec 2026",
@@ -5396,11 +5396,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9564.11,
+          "expense": 7259.614525454642,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2304.495474545359
         },
         {
           "month": "Dec 2026",
@@ -5436,11 +5436,11 @@
         }
       ],
       "totals": {
-        "collection": 60287.170000000006,
-        "expense": 50332.680748863626,
+        "collection": 69851.28,
+        "expense": 57592.29527431827,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 9954.48925113638,
-        "closing_balance": -46151.28841961917
+        "net_collection_minus_expense": 12258.98472568173,
+        "closing_balance": -43846.79294507382
       },
       "expense_breakdown": [
         {
@@ -5585,23 +5585,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 15208.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 15208.5,
+          "water_expense": 1369.624166079642,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1746.5207754546418,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 7259.614525454642
         },
         {
           "month": "Dec 2026",
@@ -5751,11 +5751,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 10000.0,
+          "expense": 7085.445268973199,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2914.554731026801
         },
         {
           "month": "Dec 2026",
@@ -5791,11 +5791,11 @@
         }
       ],
       "totals": {
-        "collection": 37016.0,
-        "expense": 48379.55794999811,
+        "collection": 47016.0,
+        "expense": 55465.00321897131,
         "late_fee": 1000.0,
-        "net_collection_minus_expense": -12363.55794999811,
-        "closing_balance": -14136.784238805296
+        "net_collection_minus_expense": -9449.00321897131,
+        "closing_balance": -11222.229507778495
       },
       "expense_breakdown": [
         {
@@ -5940,23 +5940,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 13274.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 13274.5,
+          "water_expense": 1195.454909598199,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1572.3515189731988,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 7085.445268973199
         },
         {
           "month": "Dec 2026",
@@ -6106,11 +6106,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9833.14,
+          "expense": 7266.690767676219,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2566.44923232378
         },
         {
           "month": "Dec 2026",
@@ -6146,11 +6146,11 @@
         }
       ],
       "totals": {
-        "collection": 42492.490000000005,
-        "expense": 52313.90760969597,
+        "collection": 52325.630000000005,
+        "expense": 59580.59837737219,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -9821.417609695964,
-        "closing_balance": -9833.135011037979
+        "net_collection_minus_expense": -7254.9683773721845,
+        "closing_balance": -7266.6857787142
       },
       "expense_breakdown": [
         {
@@ -6295,23 +6295,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 13913.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 13913.5,
+          "water_expense": 1253.0010083012196,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1753.5970176762194,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 7266.690767676219
         },
         {
           "month": "Dec 2026",
@@ -6461,11 +6461,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 10000.0,
+          "expense": 6670.741928603857,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 3329.2580713961434
         },
         {
           "month": "Dec 2026",
@@ -6501,11 +6501,11 @@
         }
       ],
       "totals": {
-        "collection": 41109.0,
-        "expense": 49197.23397639238,
+        "collection": 51109.0,
+        "expense": 55867.97590499624,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -8088.233976392381,
-        "closing_balance": -9927.676053463569
+        "net_collection_minus_expense": -4758.975904996238,
+        "closing_balance": -6598.417982067425
       },
       "expense_breakdown": [
         {
@@ -6650,23 +6650,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 7296.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 7296.0,
+          "water_expense": 657.0521692288567,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1157.6481786038566,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6670.741928603857
         },
         {
           "month": "Dec 2026",
@@ -6816,11 +6816,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 10088.0,
+          "expense": 6914.074571319916,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 3173.925428680084
         },
         {
           "month": "Dec 2026",
@@ -6856,11 +6856,11 @@
         }
       ],
       "totals": {
-        "collection": 52225.0,
-        "expense": 52804.40463173058,
+        "collection": 62313.0,
+        "expense": 59718.47920305049,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -579.4046317305765,
-        "closing_balance": -10087.596662323718
+        "net_collection_minus_expense": 2594.5207969495095,
+        "closing_balance": -6913.671233643632
       },
       "expense_breakdown": [
         {
@@ -7005,23 +7005,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 9998.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 9998.0,
+          "water_expense": 900.3848119449164,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1400.9808213199162,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6914.074571319916
         },
         {
           "month": "Dec 2026",
@@ -7171,11 +7171,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 2342.33,
+          "expense": 6017.105098528856,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": -3674.775098528856
         },
         {
           "month": "Dec 2026",
@@ -7211,11 +7211,11 @@
         }
       ],
       "totals": {
-        "collection": 59212.36,
-        "expense": 48918.81298210232,
+        "collection": 61554.69,
+        "expense": 54935.91808063117,
         "late_fee": 2000.0,
-        "net_collection_minus_expense": 8293.547017897683,
-        "closing_balance": -2342.3277970025465
+        "net_collection_minus_expense": 4618.771919368832,
+        "closing_balance": -6017.102895531398
       },
       "expense_breakdown": [
         {
@@ -7360,23 +7360,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 1411.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 1411.5,
+          "water_expense": 127.11473915385572,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 504.0113485288557,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6017.105098528856
         },
         {
           "month": "Dec 2026",
@@ -7527,10 +7527,10 @@
         {
           "month": "Nov 2026",
           "collection": 0.0,
-          "expense": 0.0,
-          "late_fee": 0.0,
-          "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "expense": 14390.620754822452,
+          "late_fee": 8500.0,
+          "late_fee_reason": "Missed",
+          "net_collection_minus_expense": -22890.620754822452
         },
         {
           "month": "Dec 2026",
@@ -7567,10 +7567,10 @@
       ],
       "totals": {
         "collection": 5260.0,
-        "expense": 47597.763324648804,
-        "late_fee": 4000.0,
-        "net_collection_minus_expense": -46337.763324648804,
-        "closing_balance": -57505.72167390418
+        "expense": 61988.38407947126,
+        "late_fee": 12500.0,
+        "net_collection_minus_expense": -69228.38407947126,
+        "closing_balance": -80396.34242872664
       },
       "expense_breakdown": [
         {
@@ -7715,23 +7715,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 7.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 7.0,
+          "water_expense": 0.6303954474509317,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 377.527004822451,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
-          "late_fee": 0.0,
-          "late_fee_reason": "",
-          "total_expense": 0.0
+          "late_fee": 8500.0,
+          "late_fee_reason": "Missed",
+          "total_expense": 14390.620754822452
         },
         {
           "month": "Dec 2026",
@@ -7881,11 +7881,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 15044.0,
+          "expense": 6155.566955736828,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 8888.433044263173
         },
         {
           "month": "Dec 2026",
@@ -7921,11 +7921,11 @@
         }
       ],
       "totals": {
-        "collection": 39018.0,
-        "expense": 43440.273604649185,
+        "collection": 54062.0,
+        "expense": 49595.840560386016,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -4422.273604649185,
-        "closing_balance": -15043.980777603805
+        "net_collection_minus_expense": 4466.159439613984,
+        "closing_balance": -6155.547733340636
       },
       "expense_breakdown": [
         {
@@ -8070,23 +8070,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 2949.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 2949.0,
+          "water_expense": 265.5765963618282,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 642.4732057368283,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6155.566955736828
         },
         {
           "month": "Dec 2026",
@@ -8236,11 +8236,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8802.0,
+          "expense": 7379.164519239086,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 1422.835480760914
         },
         {
           "month": "Dec 2026",
@@ -8276,11 +8276,11 @@
         }
       ],
       "totals": {
-        "collection": 28263.25,
-        "expense": 45152.10280104376,
+        "collection": 37065.25,
+        "expense": 52531.267320282845,
         "late_fee": 1000.0,
-        "net_collection_minus_expense": -17888.85280104376,
-        "closing_balance": -17707.68446636702
+        "net_collection_minus_expense": -16466.017320282845,
+        "closing_balance": -16284.848985606106
       },
       "expense_breakdown": [
         {
@@ -8425,23 +8425,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 16536.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 16536.0,
+          "water_expense": 1489.1741598640867,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1866.0707692390865,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 7379.164519239086
         },
         {
           "month": "Dec 2026",
@@ -8591,11 +8591,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9335.0,
+          "expense": 6773.728335330469,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2561.2716646695308
         },
         {
           "month": "Dec 2026",
@@ -8631,11 +8631,11 @@
         }
       ],
       "totals": {
-        "collection": 40362.0,
-        "expense": 49307.31426266218,
+        "collection": 49697.0,
+        "expense": 56081.042597992644,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -8945.314262662177,
-        "closing_balance": -10157.413009765783
+        "net_collection_minus_expense": -6384.042597992644,
+        "closing_balance": -7596.14134509625
       },
       "expense_breakdown": [
         {
@@ -8780,23 +8780,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 7066.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 7066.0,
+          "water_expense": 636.339175955469,
           "num_meters": 5.0,
           "meter_rent": 618.497,
-          "total_water_expense": 624.295409375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1260.634585330469,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6773.728335330469
         },
         {
           "month": "Dec 2026",
@@ -8946,11 +8946,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 10000.0,
+          "expense": 5983.288885597738,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 4016.711114402262
         },
         {
           "month": "Dec 2026",
@@ -8986,11 +8986,11 @@
         }
       ],
       "totals": {
-        "collection": 28042.43,
-        "expense": 42859.69311542581,
+        "collection": 38042.43,
+        "expense": 48842.98200102355,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -14817.263115425812,
-        "closing_balance": -14363.20189153467
+        "net_collection_minus_expense": -10800.552001023549,
+        "closing_balance": -10346.490777132407
       },
       "expense_breakdown": [
         {
@@ -9135,23 +9135,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 1036.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 1036.0,
+          "water_expense": 93.29852622273788,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 470.19513559773793,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 5983.288885597738
         },
         {
           "month": "Dec 2026",
@@ -9301,11 +9301,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8474.0,
+          "expense": 6322.081410356367,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2151.918589643633
         },
         {
           "month": "Dec 2026",
@@ -9341,11 +9341,11 @@
         }
       ],
       "totals": {
-        "collection": 54636.0,
-        "expense": 41534.47666195458,
+        "collection": 63110.0,
+        "expense": 47856.558072310945,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 13101.523338045423,
-        "closing_balance": -8474.476688983235
+        "net_collection_minus_expense": 15253.441927689055,
+        "closing_balance": -6322.558099339603
       },
       "expense_breakdown": [
         {
@@ -9490,23 +9490,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 4798.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 4798.0,
+          "water_expense": 432.0910509813672,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 808.9876603563672,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6322.081410356367
         },
         {
           "month": "Dec 2026",
@@ -9656,11 +9656,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9286.0,
+          "expense": 6467.432589240054,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2818.567410759946
         },
         {
           "month": "Dec 2026",
@@ -9696,11 +9696,11 @@
         }
       ],
       "totals": {
-        "collection": 44227.0,
-        "expense": 49026.20245022014,
+        "collection": 53513.0,
+        "expense": 55493.63503946019,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -4799.202450220138,
-        "closing_balance": -9285.506091534364
+        "net_collection_minus_expense": -1980.6350394601905,
+        "closing_balance": -6466.938680774416
       },
       "expense_breakdown": [
         {
@@ -9845,23 +9845,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 6412.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 6412.0,
+          "water_expense": 577.4422298650534,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 954.3388392400534,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6467.432589240054
         },
         {
           "month": "Dec 2026",
@@ -10011,11 +10011,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8910.97,
+          "expense": 6276.024322007081,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2634.9456779929187
         },
         {
           "month": "Dec 2026",
@@ -10051,11 +10051,11 @@
         }
       ],
       "totals": {
-        "collection": 52168.0,
-        "expense": 45465.85045526423,
+        "collection": 61078.97,
+        "expense": 51741.87477727131,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 6702.1495447357665,
-        "closing_balance": -8910.969077927724
+        "net_collection_minus_expense": 9337.09522272869,
+        "closing_balance": -6276.0233999348
       },
       "expense_breakdown": [
         {
@@ -10200,23 +10200,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 2913.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 2913.0,
+          "water_expense": 262.3345626320806,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 762.9305720070806,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6276.024322007081
         },
         {
           "month": "Dec 2026",
@@ -10366,11 +10366,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9417.3,
+          "expense": 6942.127168731483,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2475.1728312685163
         },
         {
           "month": "Dec 2026",
@@ -10406,11 +10406,11 @@
         }
       ],
       "totals": {
-        "collection": 40259.35,
-        "expense": 49733.765312945296,
+        "collection": 49676.649999999994,
+        "expense": 56675.892481676776,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -9474.415312945297,
-        "closing_balance": -11882.044719214791
+        "net_collection_minus_expense": -6999.242481676782,
+        "closing_balance": -9406.871887946276
       },
       "expense_breakdown": [
         {
@@ -10555,23 +10555,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 10309.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 10309.5,
+          "water_expense": 928.4374093564828,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1429.033418731483,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6942.127168731483
         },
         {
           "month": "Dec 2026",
@@ -10721,11 +10721,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 16176.95,
+          "expense": 6554.0287143329415,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 9622.92128566706
         },
         {
           "month": "Dec 2026",
@@ -10761,11 +10761,11 @@
         }
       ],
       "totals": {
-        "collection": 55000.0,
-        "expense": 47893.42404567481,
+        "collection": 71176.95,
+        "expense": 54447.45276000775,
         "late_fee": 4000.0,
-        "net_collection_minus_expense": 3106.5759543251916,
-        "closing_balance": -16176.95023889585
+        "net_collection_minus_expense": 12729.497239992248,
+        "closing_balance": -6554.028953228793
       },
       "expense_breakdown": [
         {
@@ -10910,23 +10910,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 6000.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 6000.0,
+          "water_expense": 540.3389549579414,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1040.9349643329415,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6554.0287143329415
         },
         {
           "month": "Dec 2026",
@@ -11077,10 +11077,10 @@
         {
           "month": "Nov 2026",
           "collection": 0.0,
-          "expense": 0.0,
+          "expense": 5970.455835417487,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": -5970.455835417487
         },
         {
           "month": "Dec 2026",
@@ -11117,10 +11117,10 @@
       ],
       "totals": {
         "collection": 39044.7,
-        "expense": 43553.11629318255,
+        "expense": 49523.57212860004,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -4508.416293182556,
-        "closing_balance": -9498.801776604067
+        "net_collection_minus_expense": -10478.872128600044,
+        "closing_balance": -15469.257612021554
       },
       "expense_breakdown": [
         {
@@ -11265,23 +11265,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 893.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 893.5,
+          "water_expense": 80.46547604248678,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 457.3620854174868,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 5970.455835417487
         },
         {
           "month": "Dec 2026",
@@ -11431,11 +11431,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8433.62,
+          "expense": 6550.509703564837,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 1883.110296435164
         },
         {
           "month": "Dec 2026",
@@ -11471,11 +11471,11 @@
         }
       ],
       "totals": {
-        "collection": 37796.86,
-        "expense": 41335.55056117175,
+        "collection": 46230.48,
+        "expense": 47886.06026473659,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -3538.690561171752,
-        "closing_balance": -4523.666131331367
+        "net_collection_minus_expense": -1655.5802647365854,
+        "closing_balance": -2640.5558348962004
       },
       "expense_breakdown": [
         {
@@ -11620,23 +11620,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 7334.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 7334.5,
+          "water_expense": 660.5193441898369,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1037.4159535648369,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6550.509703564837
         },
         {
           "month": "Dec 2026",
@@ -11787,10 +11787,10 @@
         {
           "month": "Nov 2026",
           "collection": 0.0,
-          "expense": 0.0,
-          "late_fee": 0.0,
-          "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "expense": 16046.96563335116,
+          "late_fee": 10000.0,
+          "late_fee_reason": "Missed",
+          "net_collection_minus_expense": -26046.96563335116
         },
         {
           "month": "Dec 2026",
@@ -11827,10 +11827,10 @@
       ],
       "totals": {
         "collection": 20105.88,
-        "expense": 57674.94885472366,
-        "late_fee": 2000.0,
-        "net_collection_minus_expense": -39569.068854723664,
-        "closing_balance": -46324.70114251305
+        "expense": 73721.91448807482,
+        "late_fee": 12000.0,
+        "net_collection_minus_expense": -65616.03448807482,
+        "closing_balance": -72371.6667758642
       },
       "expense_breakdown": [
         {
@@ -11975,23 +11975,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 369.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 369.5,
+          "water_expense": 33.27587397615989,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 533.8718833511599,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
-          "late_fee": 0.0,
-          "late_fee_reason": "",
-          "total_expense": 0.0
+          "late_fee": 10000.0,
+          "late_fee_reason": "Missed",
+          "total_expense": 16046.96563335116
         },
         {
           "month": "Dec 2026",
@@ -12141,11 +12141,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8000.0,
+          "expense": 6282.958671929041,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 1717.041328070959
         },
         {
           "month": "Dec 2026",
@@ -12181,11 +12181,11 @@
         }
       ],
       "totals": {
-        "collection": 41092.0,
-        "expense": 49040.37277796802,
+        "collection": 49092.0,
+        "expense": 55323.33144989706,
         "late_fee": 1000.0,
-        "net_collection_minus_expense": -8948.37277796802,
-        "closing_balance": -9357.273040258908
+        "net_collection_minus_expense": -7231.331449897058,
+        "closing_balance": -7640.231712187946
       },
       "expense_breakdown": [
         {
@@ -12330,23 +12330,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 2990.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 2990.0,
+          "water_expense": 269.2689125540408,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 769.8649219290407,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6282.958671929041
         },
         {
           "month": "Dec 2026",
@@ -12496,11 +12496,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 17552.0,
+          "expense": 7211.434301970892,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 10340.565698029108
         },
         {
           "month": "Dec 2026",
@@ -12536,11 +12536,11 @@
         }
       ],
       "totals": {
-        "collection": 53431.0,
-        "expense": 47387.11945609219,
+        "collection": 70983.0,
+        "expense": 54598.55375806308,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 6043.880543907813,
-        "closing_balance": -17551.867617688946
+        "net_collection_minus_expense": 16384.446241936923,
+        "closing_balance": -7211.301919659836
       },
       "expense_breakdown": [
         {
@@ -12685,23 +12685,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 14673.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 14673.5,
+          "water_expense": 1321.4439425958922,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1698.3405519708922,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 7211.434301970892
         },
         {
           "month": "Dec 2026",
@@ -12851,11 +12851,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8510.0,
+          "expense": 6077.17277902168,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2432.82722097832
         },
         {
           "month": "Dec 2026",
@@ -12891,11 +12891,11 @@
         }
       ],
       "totals": {
-        "collection": 68326.31,
-        "expense": 42776.727349765075,
+        "collection": 76836.31,
+        "expense": 48853.90012878676,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 25549.582650234923,
-        "closing_balance": -8510.946539355806
+        "net_collection_minus_expense": 27982.40987121324,
+        "closing_balance": -6078.1193183774885
       },
       "expense_breakdown": [
         {
@@ -13040,23 +13040,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 2078.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 2078.5,
+          "water_expense": 187.18241964668022,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 564.0790290216803,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6077.17277902168
         },
         {
           "month": "Dec 2026",
@@ -13206,11 +13206,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8500.0,
+          "expense": 5916.286855182953,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2583.7131448170467
         },
         {
           "month": "Dec 2026",
@@ -13246,11 +13246,11 @@
         }
       ],
       "totals": {
-        "collection": 74507.0,
-        "expense": 42171.45554411101,
+        "collection": 83007.0,
+        "expense": 48087.742399293966,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 32335.544455888987,
-        "closing_balance": -8446.510631258607
+        "net_collection_minus_expense": 34919.257600706034,
+        "closing_balance": -5862.797486441559
       },
       "expense_breakdown": [
         {
@@ -13395,23 +13395,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 292.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 292.0,
+          "water_expense": 26.29649580795315,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 403.19310518295316,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 5916.286855182953
         },
         {
           "month": "Dec 2026",
@@ -13561,11 +13561,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 2885.0,
+          "expense": 6231.664691893405,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": -3346.664691893405
         },
         {
           "month": "Dec 2026",
@@ -13601,11 +13601,11 @@
         }
       ],
       "totals": {
-        "collection": 41013.270000000004,
-        "expense": 43244.98175219957,
+        "collection": 43898.270000000004,
+        "expense": 49476.64644409298,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -2231.711752199568,
-        "closing_balance": -2885.0851739015416
+        "net_collection_minus_expense": -5578.3764440929735,
+        "closing_balance": -6231.749865794947
       },
       "expense_breakdown": [
         {
@@ -13750,23 +13750,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 3794.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 3794.0,
+          "water_expense": 341.6743325184049,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 718.570941893405,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6231.664691893405
         },
         {
           "month": "Dec 2026",
@@ -13916,11 +13916,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9149.75,
+          "expense": 7487.862705678126,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 1661.887294321874
         },
         {
           "month": "Dec 2026",
@@ -13956,11 +13956,11 @@
         }
       ],
       "totals": {
-        "collection": 41150.03999999999,
-        "expense": 47271.11947860933,
+        "collection": 50299.78999999999,
+        "expense": 54758.98218428746,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -6121.079478609339,
-        "closing_balance": -9149.753916350142
+        "net_collection_minus_expense": -4459.192184287465,
+        "closing_balance": -7487.8666220282685
       },
       "expense_breakdown": [
         {
@@ -14105,23 +14105,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 17743.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 17743.0,
+          "water_expense": 1597.8723463031258,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1974.7689556781256,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 7487.862705678126
         },
         {
           "month": "Dec 2026",
@@ -14271,11 +14271,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 10000.0,
+          "expense": 6019.228233663319,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 3980.771766336681
         },
         {
           "month": "Dec 2026",
@@ -14311,11 +14311,11 @@
         }
       ],
       "totals": {
-        "collection": 32637.53,
-        "expense": 46786.782920381964,
+        "collection": 42637.53,
+        "expense": 52806.011154045285,
         "late_fee": 1000.0,
-        "net_collection_minus_expense": -15149.252920381965,
-        "closing_balance": -9237.038097037708
+        "net_collection_minus_expense": -11168.481154045287,
+        "closing_balance": -5256.26633070103
       },
       "expense_breakdown": [
         {
@@ -14460,23 +14460,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 61.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 61.5,
+          "water_expense": 5.538474288318899,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 506.13448366331886,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6019.228233663319
         },
         {
           "month": "Dec 2026",
@@ -14626,11 +14626,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
-          "late_fee": 0.0,
+          "collection": 8000.0,
+          "expense": 13392.601997657297,
+          "late_fee": 7500.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": -12892.601997657297
         },
         {
           "month": "Dec 2026",
@@ -14666,11 +14666,11 @@
         }
       ],
       "totals": {
-        "collection": 34394.31,
-        "expense": 42080.64020351793,
-        "late_fee": 1000.0,
-        "net_collection_minus_expense": -8686.33020351793,
-        "closing_balance": -70548.83449143059
+        "collection": 42394.31,
+        "expense": 55473.24220117522,
+        "late_fee": 8500.0,
+        "net_collection_minus_expense": -21578.932201175223,
+        "closing_balance": -83441.43648908788
       },
       "expense_breakdown": [
         {
@@ -14815,23 +14815,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 29.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 29.0,
+          "water_expense": 2.611638282296717,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 379.50824765729675,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
-          "late_fee": 0.0,
+          "late_fee": 7500.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 13392.601997657297
         },
         {
           "month": "Dec 2026",
@@ -14981,11 +14981,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8706.0,
+          "expense": 6304.7005073052205,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2401.2994926947795
         },
         {
           "month": "Dec 2026",
@@ -15021,11 +15021,11 @@
         }
       ],
       "totals": {
-        "collection": 40212.0,
-        "expense": 43560.74872626486,
+        "collection": 48918.0,
+        "expense": 49865.44923357008,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -3348.7487262648574,
-        "closing_balance": -8666.918349450374
+        "net_collection_minus_expense": -947.4492335700779,
+        "closing_balance": -6265.618856755595
       },
       "expense_breakdown": [
         {
@@ -15170,23 +15170,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 4605.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 4605.0,
+          "water_expense": 414.71014793022,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 791.6067573052201,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6304.7005073052205
         },
         {
           "month": "Dec 2026",
@@ -15336,11 +15336,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8717.91,
+          "expense": 5976.219450937038,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2741.6905490629615
         },
         {
           "month": "Dec 2026",
@@ -15376,11 +15376,11 @@
         }
       ],
       "totals": {
-        "collection": 47546.47,
-        "expense": 44962.82673514704,
+        "collection": 56264.380000000005,
+        "expense": 50939.04618608408,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 2583.643264852959,
-        "closing_balance": -8717.914784434792
+        "net_collection_minus_expense": 5325.333813915924,
+        "closing_balance": -5976.224235371827
       },
       "expense_breakdown": [
         {
@@ -15525,23 +15525,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 957.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 957.5,
+          "water_expense": 86.22909156203815,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 463.1257009370382,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 5976.219450937038
         },
         {
           "month": "Dec 2026",
@@ -15691,11 +15691,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8488.37,
+          "expense": 6015.310776239874,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2473.0592237601268
         },
         {
           "month": "Dec 2026",
@@ -15731,11 +15731,11 @@
         }
       ],
       "totals": {
-        "collection": 36946.450000000004,
-        "expense": 43719.343772463006,
+        "collection": 45434.82000000001,
+        "expense": 49734.65454870288,
         "late_fee": 1000.0,
-        "net_collection_minus_expense": -7772.893772463001,
-        "closing_balance": -8488.377370416696
+        "net_collection_minus_expense": -5299.834548702871,
+        "closing_balance": -6015.318146656566
       },
       "expense_breakdown": [
         {
@@ -15880,23 +15880,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 18.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 18.0,
+          "water_expense": 1.6210168648738243,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 502.2170262398738,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6015.310776239874
         },
         {
           "month": "Dec 2026",
@@ -15985,7 +15985,7 @@
       "owner_name": "Nishant Upadhyay",
       "email": "nishantupadhyayster@gmail.com",
       "sheet_email": "nishantupadhyayster@gmail.com",
-      "occupant": "Nishant Upadhyay",
+      "occupant": "Nayan Antiya",
       "balance_from_last_fy": -2900.486315241797,
       "monthly": [
         {
@@ -16047,10 +16047,10 @@
         {
           "month": "Nov 2026",
           "collection": 0.0,
-          "expense": 0.0,
-          "late_fee": 0.0,
-          "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "expense": 7117.119641003199,
+          "late_fee": 1000.0,
+          "late_fee_reason": "Missed",
+          "net_collection_minus_expense": -8117.119641003199
         },
         {
           "month": "Dec 2026",
@@ -16087,10 +16087,10 @@
       ],
       "totals": {
         "collection": 0.0,
-        "expense": 51081.79470205653,
-        "late_fee": 5000.0,
-        "net_collection_minus_expense": -56081.79470205653,
-        "closing_balance": -58982.28101729833
+        "expense": 58198.91434305973,
+        "late_fee": 6000.0,
+        "net_collection_minus_expense": -64198.91434305973,
+        "closing_balance": -67099.40065830153
       },
       "expense_breakdown": [
         {
@@ -16235,23 +16235,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 1148.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 1148.5,
+          "water_expense": 103.42988162819928,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 604.0258910031993,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
-          "late_fee": 0.0,
-          "late_fee_reason": "",
-          "total_expense": 0.0
+          "late_fee": 1000.0,
+          "late_fee_reason": "Missed",
+          "total_expense": 7117.119641003199
         },
         {
           "month": "Dec 2026",
@@ -16401,11 +16401,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 17295.0,
+          "expense": 6510.981710921292,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 10784.018289078707
         },
         {
           "month": "Dec 2026",
@@ -16441,11 +16441,11 @@
         }
       ],
       "totals": {
-        "collection": 56209.15,
-        "expense": 50766.843910176714,
+        "collection": 73504.15,
+        "expense": 57277.825621098,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 5442.306089823287,
-        "closing_balance": -17295.74846796728
+        "net_collection_minus_expense": 16226.32437890199,
+        "closing_balance": -6511.730178888578
       },
       "expense_breakdown": [
         {
@@ -16590,23 +16590,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 5522.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 5522.0,
+          "water_expense": 497.29195154629207,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 997.887960921292,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6510.981710921292
         },
         {
           "month": "Dec 2026",
@@ -16756,11 +16756,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8607.0,
+          "expense": 6328.475421323369,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2278.524578676631
         },
         {
           "month": "Dec 2026",
@@ -16796,11 +16796,11 @@
         }
       ],
       "totals": {
-        "collection": 28934.0,
-        "expense": 42724.57637867896,
+        "collection": 37541.0,
+        "expense": 49053.05180000233,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -13790.576378678961,
-        "closing_balance": -8607.7957071938
+        "net_collection_minus_expense": -11512.05180000233,
+        "closing_balance": -6329.271128517168
       },
       "expense_breakdown": [
         {
@@ -16945,23 +16945,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 4869.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 4869.0,
+          "water_expense": 438.48506194836943,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 815.3816713233695,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6328.475421323369
         },
         {
           "month": "Dec 2026",
@@ -17111,11 +17111,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 10000.0,
+          "expense": 7406.721805941941,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2593.278194058059
         },
         {
           "month": "Dec 2026",
@@ -17151,11 +17151,11 @@
         }
       ],
       "totals": {
-        "collection": 43519.0,
-        "expense": 51192.73370867892,
+        "collection": 53519.0,
+        "expense": 58599.45551462086,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -7673.733708678919,
-        "closing_balance": -9608.011438614572
+        "net_collection_minus_expense": -5080.455514620859,
+        "closing_balance": -7014.733244556512
       },
       "expense_breakdown": [
         {
@@ -17300,23 +17300,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 16842.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 16842.0,
+          "water_expense": 1516.7314465669417,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1893.6280559419415,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 7406.721805941941
         },
         {
           "month": "Dec 2026",
@@ -17466,11 +17466,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9580.18,
+          "expense": 6400.302281647407,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 3179.8777183525935
         },
         {
           "month": "Dec 2026",
@@ -17506,11 +17506,11 @@
         }
       ],
       "totals": {
-        "collection": 81010.51,
-        "expense": 50743.35578172603,
+        "collection": 90590.69,
+        "expense": 57143.658063373434,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 30267.154218273965,
-        "closing_balance": -9580.183589578432
+        "net_collection_minus_expense": 33447.03193662657,
+        "closing_balance": -6400.305871225828
       },
       "expense_breakdown": [
         {
@@ -17655,23 +17655,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 4293.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 4293.0,
+          "water_expense": 386.61252227240703,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 887.208531647407,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6400.302281647407
         },
         {
           "month": "Dec 2026",
@@ -17821,11 +17821,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9102.0,
+          "expense": 6333.705505448841,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2768.294494551159
         },
         {
           "month": "Dec 2026",
@@ -17861,11 +17861,11 @@
         }
       ],
       "totals": {
-        "collection": 39129.0,
-        "expense": 46902.613281137696,
+        "collection": 48231.0,
+        "expense": 53236.31878658653,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -7773.613281137696,
-        "closing_balance": -3711.7291102771637
+        "net_collection_minus_expense": -5005.318786586533,
+        "closing_balance": -943.4346157260011
       },
       "expense_breakdown": [
         {
@@ -18010,23 +18010,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 3553.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 3553.5,
+          "water_expense": 320.01574607384083,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 820.6117554488408,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6333.705505448841
         },
         {
           "month": "Dec 2026",
@@ -18176,11 +18176,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8507.54,
+          "expense": 7250.075344811263,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 1257.464655188738
         },
         {
           "month": "Dec 2026",
@@ -18216,11 +18216,11 @@
         }
       ],
       "totals": {
-        "collection": 57428.99999999999,
-        "expense": 42656.33180549332,
+        "collection": 65936.54,
+        "expense": 49906.407150304585,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 14772.668194506674,
-        "closing_balance": -21278.527683300243
+        "net_collection_minus_expense": 16030.132849695408,
+        "closing_balance": -20021.063028111508
       },
       "expense_breakdown": [
         {
@@ -18365,23 +18365,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 13729.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 13729.0,
+          "water_expense": 1236.385585436263,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1736.9815948112628,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 7250.075344811263
         },
         {
           "month": "Dec 2026",
@@ -18531,11 +18531,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 5876.0,
+          "expense": 6221.71344947293,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": -345.7134494729298
         },
         {
           "month": "Dec 2026",
@@ -18571,11 +18571,11 @@
         }
       ],
       "totals": {
-        "collection": 48764.0,
-        "expense": 42887.79556491558,
+        "collection": 54640.0,
+        "expense": 49109.50901438851,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 5876.204435084423,
-        "closing_balance": -20449.80176408131
+        "net_collection_minus_expense": 5530.49098561149,
+        "closing_balance": -20795.51521355424
       },
       "expense_breakdown": [
         {
@@ -18720,23 +18720,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 3683.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 3683.5,
+          "water_expense": 331.72309009792957,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 708.6196994729296,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6221.71344947293
         },
         {
           "month": "Dec 2026",
@@ -18886,11 +18886,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 24631.190000000002,
+          "expense": 6866.067653260275,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 17765.12234673973
         },
         {
           "month": "Dec 2026",
@@ -18926,11 +18926,11 @@
         }
       ],
       "totals": {
-        "collection": 53851.07000000001,
-        "expense": 50992.53869802431,
+        "collection": 78482.26000000001,
+        "expense": 57858.60635128459,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 2858.531301975694,
-        "closing_balance": -17140.842248863166
+        "net_collection_minus_expense": 20623.653648715423,
+        "closing_balance": 624.2800978765626
       },
       "expense_breakdown": [
         {
@@ -19075,23 +19075,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 10838.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 10838.5,
+          "water_expense": 976.0772938852747,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1352.9739032602747,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6866.067653260275
         },
         {
           "month": "Dec 2026",
@@ -19241,11 +19241,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 20000.0,
+          "expense": 5961.67532739942,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 14038.32467260058
         },
         {
           "month": "Dec 2026",
@@ -19281,11 +19281,11 @@
         }
       ],
       "totals": {
-        "collection": 61740.72,
-        "expense": 50485.37078068003,
+        "collection": 81740.72,
+        "expense": 56447.04610807945,
         "late_fee": 2000.0,
-        "net_collection_minus_expense": 9255.34921931997,
-        "closing_balance": -9231.694003015487
+        "net_collection_minus_expense": 23293.673891920553,
+        "closing_balance": 4806.630669585094
       },
       "expense_breakdown": [
         {
@@ -19430,23 +19430,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 796.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 796.0,
+          "water_expense": 71.68496802442023,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 448.58157739942027,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 5961.67532739942
         },
         {
           "month": "Dec 2026",
@@ -19596,11 +19596,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8840.0,
+          "expense": 5893.1873648585015,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2946.8126351414985
         },
         {
           "month": "Dec 2026",
@@ -19636,11 +19636,11 @@
         }
       ],
       "totals": {
-        "collection": 36180.97,
-        "expense": 43519.38215021333,
+        "collection": 45020.97,
+        "expense": 49412.56951507183,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -7338.412150213328,
-        "closing_balance": -8875.14383563384
+        "net_collection_minus_expense": -4391.59951507183,
+        "closing_balance": -5928.331200492343
       },
       "expense_breakdown": [
         {
@@ -19785,23 +19785,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 35.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 35.5,
+          "water_expense": 3.197005483501153,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 380.09361485850116,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 5893.1873648585015
         },
         {
           "month": "Dec 2026",
@@ -19951,11 +19951,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8546.0,
+          "expense": 6515.259394314709,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2030.7406056852906
         },
         {
           "month": "Dec 2026",
@@ -19991,11 +19991,11 @@
         }
       ],
       "totals": {
-        "collection": 33663.630000000005,
-        "expense": 41927.279789550026,
+        "collection": 42209.630000000005,
+        "expense": 48442.539183864734,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -8263.649789550022,
-        "closing_balance": -8546.03449941246
+        "net_collection_minus_expense": -6232.909183864729,
+        "closing_balance": -6515.293893727168
       },
       "expense_breakdown": [
         {
@@ -20140,23 +20140,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 5569.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 5569.5,
+          "water_expense": 501.5696349397091,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1002.1656443147091,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6515.259394314709
         },
         {
           "month": "Dec 2026",
@@ -20306,11 +20306,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9168.0,
+          "expense": 7190.271026235039,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 1977.7289737649608
         },
         {
           "month": "Dec 2026",
@@ -20346,11 +20346,11 @@
         }
       ],
       "totals": {
-        "collection": 46305.0,
-        "expense": 51777.472775010996,
+        "collection": 55473.0,
+        "expense": 58967.74380124603,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -5472.472775010996,
-        "closing_balance": -9167.699362692227
+        "net_collection_minus_expense": -3494.7438012460334,
+        "closing_balance": -7189.970388927264
       },
       "expense_breakdown": [
         {
@@ -20495,23 +20495,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 14438.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 14438.5,
+          "water_expense": 1300.2806668600394,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1677.1772762350392,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 7190.271026235039
         },
         {
           "month": "Dec 2026",
@@ -20661,11 +20661,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8825.0,
+          "expense": 6475.987956026887,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2349.0120439731127
         },
         {
           "month": "Dec 2026",
@@ -20701,11 +20701,11 @@
         }
       ],
       "totals": {
-        "collection": 46767.0,
-        "expense": 44302.57309573738,
+        "collection": 55592.0,
+        "expense": 50778.56105176427,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 2464.4269042626183,
-        "closing_balance": -8823.437562416982
+        "net_collection_minus_expense": 4813.438948235729,
+        "closing_balance": -6474.425518443872
       },
       "expense_breakdown": [
         {
@@ -20850,23 +20850,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 6507.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 6507.0,
+          "water_expense": 585.9975966518875,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 962.8942060268876,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6475.987956026887
         },
         {
           "month": "Dec 2026",
@@ -21016,11 +21016,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 8592.68,
+          "expense": 6187.807180049319,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2404.8728199506813
         },
         {
           "month": "Dec 2026",
@@ -21056,11 +21056,11 @@
         }
       ],
       "totals": {
-        "collection": 34060.899999999994,
-        "expense": 44810.802031828105,
+        "collection": 42653.579999999994,
+        "expense": 50998.609211877425,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -10749.902031828111,
-        "closing_balance": -10840.573091004204
+        "net_collection_minus_expense": -8345.02921187743,
+        "closing_balance": -8435.700271053523
       },
       "expense_breakdown": [
         {
@@ -21205,23 +21205,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 3307.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 3307.0,
+          "water_expense": 297.8168206743187,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 674.7134300493187,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6187.807180049319
         },
         {
           "month": "Dec 2026",
@@ -21372,10 +21372,10 @@
         {
           "month": "Nov 2026",
           "collection": 0.0,
-          "expense": 0.0,
-          "late_fee": 0.0,
+          "expense": 13587.626139711745,
+          "late_fee": 7500.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": -21087.626139711745
         },
         {
           "month": "Dec 2026",
@@ -21412,10 +21412,10 @@
       ],
       "totals": {
         "collection": 48000.0,
-        "expense": 50543.78782723943,
-        "late_fee": 1000.0,
-        "net_collection_minus_expense": -3543.78782723943,
-        "closing_balance": 13314.271287776679
+        "expense": 64131.41396695118,
+        "late_fee": 8500.0,
+        "net_collection_minus_expense": -24631.41396695118,
+        "closing_balance": -7773.35485193507
       },
       "expense_breakdown": [
         {
@@ -21560,23 +21560,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 821.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 821.0,
+          "water_expense": 73.93638033674497,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 574.5323897117449,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
-          "late_fee": 0.0,
+          "late_fee": 7500.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 13587.626139711745
         },
         {
           "month": "Dec 2026",
@@ -21726,11 +21726,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 15903.0,
+          "expense": 6120.58681596418,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 9782.41318403582
         },
         {
           "month": "Dec 2026",
@@ -21766,11 +21766,11 @@
         }
       ],
       "totals": {
-        "collection": 35035.0,
-        "expense": 46270.60984326372,
+        "collection": 50938.0,
+        "expense": 52391.196659227906,
         "late_fee": 0.0,
-        "net_collection_minus_expense": -11235.609843263723,
-        "closing_balance": -15712.511704086166
+        "net_collection_minus_expense": -1453.196659227906,
+        "closing_balance": -5930.098520050349
       },
       "expense_breakdown": [
         {
@@ -21915,23 +21915,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 1187.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 1187.0,
+          "water_expense": 106.89705658917941,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 607.4930659641794,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6120.58681596418
         },
         {
           "month": "Dec 2026",
@@ -22081,11 +22081,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9055.0,
+          "expense": 6658.809443348536,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2396.1905566514642
         },
         {
           "month": "Dec 2026",
@@ -22121,11 +22121,11 @@
         }
       ],
       "totals": {
-        "collection": 70109.0,
-        "expense": 46845.34147800804,
+        "collection": 79164.0,
+        "expense": 53504.15092135658,
         "late_fee": 0.0,
-        "net_collection_minus_expense": 23263.658521991958,
-        "closing_balance": -9055.167764922833
+        "net_collection_minus_expense": 25659.84907864342,
+        "closing_balance": -6658.977208271372
       },
       "expense_breakdown": [
         {
@@ -22270,23 +22270,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 7163.5,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 7163.5,
+          "water_expense": 645.1196839735355,
           "num_meters": 4.0,
           "meter_rent": 494.7976,
-          "total_water_expense": 500.596009375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 1145.7156933485355,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6658.809443348536
         },
         {
           "month": "Dec 2026",
@@ -22436,11 +22436,11 @@
         },
         {
           "month": "Nov 2026",
-          "collection": 0.0,
-          "expense": 0.0,
+          "collection": 9280.0,
+          "expense": 6451.042307606329,
           "late_fee": 0.0,
           "late_fee_reason": "-",
-          "net_collection_minus_expense": 0.0
+          "net_collection_minus_expense": 2828.957692393671
         },
         {
           "month": "Dec 2026",
@@ -22476,11 +22476,11 @@
         }
       ],
       "totals": {
-        "collection": 50452.0,
-        "expense": 49380.89911671316,
+        "collection": 59732.0,
+        "expense": 55831.94142431949,
         "late_fee": 1000.0,
-        "net_collection_minus_expense": 71.10088328683923,
-        "closing_balance": -9279.106256106461
+        "net_collection_minus_expense": 2900.0585756805085,
+        "closing_balance": -6450.148563712792
       },
       "expense_breakdown": [
         {
@@ -22625,23 +22625,23 @@
         },
         {
           "month": "Nov 2026",
-          "water_used_litres": 0.0,
+          "water_used_litres": 6230.0,
           "common_area_water_litres": 0.0,
-          "total_fresh_water_consumed_litres": 0.0,
-          "water_expense": 0.0,
+          "total_fresh_water_consumed_litres": 6230.0,
+          "water_expense": 561.0519482313292,
           "num_meters": 3.0,
           "meter_rent": 371.0982,
-          "total_water_expense": 376.896609375,
-          "fixed_expense": 0.0,
+          "total_water_expense": 937.9485576063292,
+          "fixed_expense": 5513.09375,
           "parking_fee": 0.0,
           "club_house_fee": 0.0,
           "shifting_fee": 0.0,
           "gym_usage_fee": 0.0,
-          "accounts_fee": 0.0,
+          "accounts_fee": 93.75,
           "annual_mem_fee": 0.0,
           "late_fee": 0.0,
           "late_fee_reason": "",
-          "total_expense": 0.0
+          "total_expense": 6451.042307606329
         },
         {
           "month": "Dec 2026",
@@ -22913,12 +22913,31 @@
     },
     {
       "month": "NOV 2026",
-      "line_items": {},
-      "gross_expense": 0,
-      "gross_variable_expense": 0,
-      "gross_fixed_expense": 0,
-      "water_meter_rent": 0,
-      "total_expense": 0
+      "line_items": {
+        "water": 18000,
+        "stp sludge": 14600,
+        "stp maintenance": 31600,
+        "bescom": 24869,
+        "security": 151040,
+        "garbage": 12000,
+        "petty cash": 20000,
+        "plumbing": 12770,
+        "electrical fix": 29900,
+        "generator": 32000,
+        "gardening": 3000,
+        "plumber wage": 9000,
+        "electrician wage": 7000,
+        "dried leaves": 4200,
+        "civil works": 0,
+        "accounting": 6000,
+        "house keeping materials": 9459,
+        "miscs": 0
+      },
+      "gross_expense": 385438,
+      "gross_variable_expense": 32600,
+      "gross_fixed_expense": 352838,
+      "water_meter_rent": 27585,
+      "total_expense": 413023
     },
     {
       "month": "DEC 2026",
@@ -22959,29 +22978,30 @@
     {
       "month": "TOTAL",
       "line_items": {
-        "water": 156150,
-        "stp sludge": 144900,
-        "stp maintenance": 221200,
-        "bescom": 199057,
-        "security": 1057280,
-        "garbage": 57000,
-        "petty cash": 90000,
+        "water": 174150,
+        "stp sludge": 159500,
+        "stp maintenance": 252800,
+        "bescom": 223926,
+        "security": 1208320,
+        "garbage": 69000,
+        "petty cash": 110000,
         "elevator": 87989,
-        "plumbing": 284570,
-        "electrical fix": 23965,
-        "gardening": 21000,
-        "plumber wage": 49000,
-        "electrician wage": 49000,
+        "plumbing": 297340,
+        "electrical fix": 53865,
+        "generator": 32000,
+        "gardening": 24000,
+        "plumber wage": 58000,
+        "electrician wage": 56000,
         "manager wage": 70000,
-        "dried leaves": 30800,
+        "dried leaves": 35000,
         "civil works": 0,
         "miscs": 7000
       },
-      "gross_expense": 2548911,
-      "gross_variable_expense": 301050,
-      "gross_fixed_expense": 2404470,
-      "water_meter_rent": 191781.86380000005,
-      "total_expense": 2897301.8638
+      "gross_expense": 2918890,
+      "gross_variable_expense": 333650,
+      "gross_fixed_expense": 2757308,
+      "water_meter_rent": 219366.86380000005,
+      "total_expense": 3310324.8638
     }
   ]
 }

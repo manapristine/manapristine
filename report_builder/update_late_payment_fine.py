@@ -10,7 +10,9 @@ the current month expense sheet ('<curr_month>-EXPENSE').
 
 It also verifies and updates the Excel formula in the 'TOTAL EXPENSE TO BE PAID' column across
 all expense sub-sheets so that 'LATE PAYMENT FINE' is fully included alongside all other expense heads,
-and updates the 'LATE PAYMENT FEE' column in the 'INCOME-EXPENSE-CYCLES' sheet without touching any calculation formulas.
+updates the 'LATE PAYMENT FEE' column in the 'INCOME-EXPENSE-CYCLES' sheet, and ensures the
+'COLLECTION - EXPENSE' and 'TOTAL COLLECTION - EXPENSE' formulas in 'INCOME-EXPENSE-CYCLES'
+do not subtract 'LATE PAYMENT FEE' a second time.
 
 Rule & Policy:
 --------------
@@ -51,13 +53,16 @@ CLI Usage:
 1. Basic Usage (uses default active workbook from db/workbooks.json):
    python report_builder/update_late_payment_fine.py
 
-2. Explicit Workbook Path:
-   python report_builder/update_late_payment_fine.py "db/accounts/2026-2027-INCOME-EXPENDITURE-ACCOUNT-8.10.26-gold.xlsx"
+2. Dry Run (preview changes without modifying the workbook):
+   python report_builder/update_late_payment_fine.py --dry-run
 
-3. Custom Fine Amount (e.g. Rs 500 per month):
+3. Explicit Workbook Path:
+   python report_builder/update_late_payment_fine.py "db/accounts/2026-2027-INCOME-EXPENDITURE-ACCOUNT-12.10.26-gold.xlsx"
+
+4. Custom Fine Amount (e.g. Rs 500 per month):
    python report_builder/update_late_payment_fine.py "path/to/workbook.xlsx" --fine 500
 
-4. Help Menu:
+5. Help Menu:
    python report_builder/update_late_payment_fine.py --help
 
 Exit Codes:
@@ -68,8 +73,11 @@ Exit Codes:
 
 import os
 import re
+import ast
 import sys
 import json
+import shutil
+import operator
 import argparse
 from datetime import datetime
 from pathlib import Path
@@ -212,6 +220,65 @@ def ensure_total_expense_formulas(wb):
 
     return formula_updates
 
+def ensure_iec_net_formulas(wb):
+    """
+    Ensure 'COLLECTION - EXPENSE' and 'TOTAL COLLECTION - EXPENSE' formulas in
+    INCOME-EXPENSE-CYCLES equal '<COLLECTION>-<EXPENSE>' and '<TOTAL COLLECTION>-<TOTAL EXPENSE>',
+    so that LATE PAYMENT FEE (already included in EXPENSE) is not double-counted.
+
+    :param wb: openpyxl Workbook object
+    :return: int number of formula cells updated
+    """
+    if "INCOME-EXPENSE-CYCLES" not in wb.sheetnames:
+        return 0
+
+    ws = wb["INCOME-EXPENSE-CYCLES"]
+    non_flat_ids = {"TOTAL", "CH", "GYM", "BSMT", "MPFOWA"}
+
+    # Identify monthly (net_col, coll_col, exp_col) triples from Row 2 headers
+    col_pairs = []
+    for c in range(4, ws.max_column + 1):
+        h2 = str(ws.cell(2, c).value or "").strip().upper()
+        if h2 == "COLLECTION - EXPENSE":
+            h_coll = str(ws.cell(2, c - 3).value or "").strip().upper()
+            h_exp = str(ws.cell(2, c - 2).value or "").strip().upper()
+            if h_coll == "COLLECTION" and h_exp == "EXPENSE":
+                col_pairs.append((c, get_column_letter(c - 3), get_column_letter(c - 2)))
+
+    # Identify summary TOTAL COLLECTION, TOTAL EXPENSE, TOTAL COLLECTION - EXPENSE from Row 1
+    tot_coll_col = None
+    tot_exp_col = None
+    tot_net_col_idx = None
+    for c in range(1, ws.max_column + 1):
+        h1 = str(ws.cell(1, c).value or "").strip().upper()
+        if h1 == "TOTAL COLLECTION":
+            tot_coll_col = get_column_letter(c)
+        elif h1 == "TOTAL EXPENSE":
+            tot_exp_col = get_column_letter(c)
+        elif h1 == "TOTAL COLLECTION - EXPENSE":
+            tot_net_col_idx = c
+
+    if tot_net_col_idx and tot_coll_col and tot_exp_col:
+        col_pairs.append((tot_net_col_idx, tot_coll_col, tot_exp_col))
+
+    if not col_pairs:
+        return 0
+
+    formula_updates = 0
+    for r in range(3, ws.max_row + 1):
+        flat_id = normalize_flat(ws.cell(r, 1).value)
+        if not flat_id or flat_id in non_flat_ids:
+            continue
+
+        for net_col_idx, coll_letter, exp_letter in col_pairs:
+            target_formula = f"={coll_letter}{r}-{exp_letter}{r}"
+            curr_formula = str(ws.cell(r, net_col_idx).value or "").strip().upper()
+            if curr_formula != target_formula.upper():
+                ws.cell(r, net_col_idx).value = target_formula
+                formula_updates += 1
+
+    return formula_updates
+
 def get_iec_late_fee_column(ws_iec, curr_m, curr_yr, month_idx):
     """
     Find the 1-based column index in INCOME-EXPENSE-CYCLES for 'LATE PAYMENT FEE'
@@ -243,18 +310,163 @@ def get_iec_late_fee_column(ws_iec, curr_m, curr_yr, month_idx):
 
     return None
 
-def update_late_payment_fines(workbook_path, fine_per_month=DEFAULT_FINE_PER_MONTH, as_of_date=None):
+def _is_formula(val):
+    """Return True if cell value is an Excel formula string."""
+    return isinstance(val, str) and val.strip().startswith("=")
+
+
+_SAFE_BIN_OPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+}
+_SAFE_UNARY_OPS = {
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
+
+
+def _eval_simple_arithmetic_formula(formula):
+    """Evaluate a literal arithmetic Excel formula (e.g. '=1000+7500'); return None if non-literal."""
+    if not _is_formula(formula):
+        return None
+    expr = formula.strip()[1:].strip()
+    if not expr:
+        return None
+    try:
+        node = ast.parse(expr, mode="eval")
+    except SyntaxError:
+        return None
+
+    def _eval(n):
+        if isinstance(n, ast.Expression):
+            return _eval(n.body)
+        if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool):
+            return float(n.value)
+        if isinstance(n, ast.BinOp) and type(n.op) in _SAFE_BIN_OPS:
+            return _SAFE_BIN_OPS[type(n.op)](_eval(n.left), _eval(n.right))
+        if isinstance(n, ast.UnaryOp) and type(n.op) in _SAFE_UNARY_OPS:
+            return _SAFE_UNARY_OPS[type(n.op)](_eval(n.operand))
+        raise ValueError("Unsupported formula node")
+
+    try:
+        return float(_eval(node))
+    except Exception:
+        return None
+
+
+def _resolve_actual_fine_value(ws_e_data, row_idx, col_idx, raw_val):
+    """Resolve the numeric fine value from a monthly EXPENSE cell (plain number or formula)."""
+    if _is_formula(raw_val):
+        if ws_e_data is not None:
+            raw_cached = ws_e_data.cell(row=row_idx, column=col_idx).value
+            if raw_cached is not None:
+                cached = _parse_plain_number(raw_cached)
+                if cached is not None:
+                    return cached
+        return _eval_simple_arithmetic_formula(raw_val)
+    return _parse_plain_number(raw_val)
+
+
+def _parse_plain_number(val):
+    """
+    Parse a plain numeric cell value (int/float or simple numeric string).
+    Returns None for formulas or non-numeric strings instead of stripping operators.
+    """
+    if val is None or isinstance(val, bool):
+        return 0.0 if val is None else None
+    if isinstance(val, (int, float)):
+        return float(val)
+    if isinstance(val, str):
+        s = val.strip()
+        if not s:
+            return 0.0
+        if s.startswith("="):
+            return None
+        try:
+            return float(s.replace(",", ""))
+        except ValueError:
+            return None
+    return None
+
+
+def _should_preserve_manual_fine(existing_val, fine_per_month):
+    """
+    Preserve existing LATE PAYMENT FINE cell if it contains a formula (e.g. '=1000+7500')
+    or a custom non-standard numeric amount (e.g. 7500 instead of 0 or fine_per_month).
+    """
+    if _is_formula(existing_val):
+        return True
+    parsed = _parse_plain_number(existing_val)
+    if parsed is None:
+        return True
+    return parsed != 0.0 and parsed != float(fine_per_month)
+
+
+def _create_backup(wb_path):
+    """Create a timestamped backup of wb_path inside a 'backups' sibling folder."""
+    backups_dir = wb_path.parent / "backups"
+    backups_dir.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    backup_path = backups_dir / f"{wb_path.stem}.backup.{ts}{wb_path.suffix}"
+    shutil.copy2(wb_path, backup_path)
+    return backup_path
+
+
+def _refresh_excel_cache(wb_path):
+    """Evaluate all formulas and refresh cached values via an isolated Excel COM instance."""
+    if sys.platform != "win32":
+        return False
+    excel = None
+    wb_com = None
+    try:
+        import win32com.client
+        excel = win32com.client.DispatchEx("Excel.Application")
+        excel.Visible = False
+        excel.DisplayAlerts = False
+        wb_com = excel.Workbooks.Open(str(wb_path.resolve()))
+        excel.CalculateFull()
+        wb_com.Save()
+        return True
+    except Exception as exc:
+        print(f"Warning: Could not refresh Excel formula cache via COM for '{wb_path.name}': {exc}", file=sys.stderr)
+        return False
+    finally:
+        if wb_com is not None:
+            try:
+                wb_com.Close(SaveChanges=False)
+            except Exception:
+                pass
+        if excel is not None:
+            try:
+                excel.Quit()
+            except Exception:
+                pass
+
+
+def update_late_payment_fines(
+    workbook_path,
+    fine_per_month=DEFAULT_FINE_PER_MONTH,
+    as_of_date=None,
+    dry_run=False,
+    create_backup=True,
+):
     """
     Inspect immediately preceding month collection sheet and update LATE PAYMENT FINE in expense sheets.
     Does NOT update late payment fines for the current month or future months beyond as_of_date,
     as collection amounts received in current month are for the previous month.
     Waives late payment fine if flat has excess amount paid (cumulative collections >= cumulative expenses).
+    Preserves manual formulas or custom fine amounts in LATE PAYMENT FINE without overwriting them.
     Also ensures formulas in TOTAL EXPENSE TO BE PAID include LATE PAYMENT FINE across all expense sub-sheets,
-    and synchronizes LATE PAYMENT FEE into INCOME-EXPENSE-CYCLES without modifying calculation formulas.
+    synchronizes LATE PAYMENT FEE into INCOME-EXPENSE-CYCLES, and ensures net collection-expense formulas in
+    INCOME-EXPENSE-CYCLES do not subtract LATE PAYMENT FEE a second time.
 
     :param workbook_path: Path to Excel financial workbook.
     :param fine_per_month: Late fee for missed payment in previous month (default: Rs 1000).
     :param as_of_date: Reference cutoff date string in 'YYYY-MM' format (default: current month).
+    :param dry_run: If True, compute and report changes without modifying or saving the workbook.
+    :param create_backup: If True, save a timestamped backup copy before overwriting the workbook.
     :return: bool success
     """
     wb_path = Path(workbook_path)
@@ -424,6 +636,7 @@ def update_late_payment_fines(workbook_path, fine_per_month=DEFAULT_FINE_PER_MON
                                 has_collection_data = True
 
                 ws_e = wb[expense_sheet_name]
+                ws_e_data = wb_data[expense_sheet_name] if expense_sheet_name in wb_data.sheetnames else None
                 header_e = [str(ws_e.cell(2, col).value).strip().upper() if ws_e.cell(2, col).value else "" for col in range(1, ws_e.max_column + 1)]
 
                 if "LATE PAYMENT FINE" in header_e:
@@ -442,6 +655,7 @@ def update_late_payment_fines(workbook_path, fine_per_month=DEFAULT_FINE_PER_MON
                     sheet_updates = 0
                     flagged_in_sheet = []
                     waived_in_sheet = []
+                    preserved_in_sheet = []
 
                     for r in range(3, ws_e.max_row + 1):
                         flat_val = ws_e.cell(row=r, column=1).value
@@ -479,46 +693,46 @@ def update_late_payment_fines(workbook_path, fine_per_month=DEFAULT_FINE_PER_MON
                         reason_cell = ws_e.cell(row=r, column=reason_col_idx)
 
                         existing_val = fine_cell.value
-                        try:
-                            clean_str = re.sub(r'[^0-9.]', '', str(existing_val)) if existing_val is not None else ""
-                            existing_num = float(clean_str) if clean_str else 0.0
-                        except (ValueError, TypeError):
-                            existing_num = -1.0
+                        if _should_preserve_manual_fine(existing_val, fine_per_month):
+                            preserved_in_sheet.append((flat_id, existing_val, fine_amount))
+                            actual_fine = _resolve_actual_fine_value(ws_e_data, r, fine_col_idx, existing_val)
+                        else:
+                            existing_num = _parse_plain_number(existing_val)
+                            fine_changed = (existing_num != float(fine_amount))
+                            reason_changed = (str(reason_cell.value or "") != reason_str)
 
-                        fine_changed = (existing_num != float(fine_amount))
-                        reason_changed = (str(reason_cell.value or "") != reason_str)
+                            if fine_changed or reason_changed:
+                                fine_cell.value = fine_amount
+                                reason_cell.value = reason_str
+                                sheet_updates += 1
+                                updates_total += 1
+                            actual_fine = float(fine_amount)
 
-                        if fine_changed or reason_changed:
-                            fine_cell.value = fine_amount
-                            reason_cell.value = reason_str
-                            sheet_updates += 1
-                            updates_total += 1
-
-                        # Update INCOME-EXPENSE-CYCLES 'LATE PAYMENT FEE' column without touching any formulas/macros
-                        if ws_iec and iec_late_col_idx and flat_id in iec_flat_rows:
+                        # Sync actual EXPENSE 'LATE PAYMENT FINE' into INCOME-EXPENSE-CYCLES 'LATE PAYMENT FEE'
+                        if ws_iec and iec_late_col_idx and flat_id in iec_flat_rows and actual_fine is not None:
                             iec_r = iec_flat_rows[flat_id]
                             iec_cell = ws_iec.cell(row=iec_r, column=iec_late_col_idx)
                             existing_iec_val = iec_cell.value
-                            target_iec_val = fine_amount if fine_amount > 0 else None
+                            if not _is_formula(existing_iec_val):
+                                if actual_fine > 0:
+                                    target_iec_val = int(actual_fine) if float(actual_fine).is_integer() else actual_fine
+                                else:
+                                    target_iec_val = None
 
-                            iec_changed = False
-                            if target_iec_val is None:
-                                if existing_iec_val is not None:
-                                    iec_changed = True
-                            else:
-                                try:
-                                    clean_iec_str = re.sub(r'[^0-9.]', '', str(existing_iec_val)) if existing_iec_val is not None else ""
-                                    existing_iec_num = float(clean_iec_str) if clean_iec_str else 0.0
-                                except (ValueError, TypeError):
-                                    existing_iec_num = -1.0
-                                if existing_iec_num != float(target_iec_val):
-                                    iec_changed = True
+                                iec_changed = False
+                                if target_iec_val is None:
+                                    if existing_iec_val is not None:
+                                        iec_changed = True
+                                else:
+                                    existing_iec_num = _parse_plain_number(existing_iec_val)
+                                    if existing_iec_num != float(target_iec_val):
+                                        iec_changed = True
 
-                            if iec_changed:
-                                iec_cell.value = target_iec_val
-                                iec_updates_total += 1
+                                if iec_changed:
+                                    iec_cell.value = target_iec_val
+                                    iec_updates_total += 1
 
-                    sheet_summaries.append((expense_sheet_name, prev_collection_sheet_name, sheet_updates, flagged_in_sheet, waived_in_sheet, is_current, is_future, has_collection_data))
+                    sheet_summaries.append((expense_sheet_name, prev_collection_sheet_name, sheet_updates, flagged_in_sheet, waived_in_sheet, preserved_in_sheet, is_current, is_future, has_collection_data))
 
 
             # 2. Accumulate current month collections & expenses into running cumulative totals for subsequent months
@@ -532,61 +746,72 @@ def update_late_payment_fines(workbook_path, fine_per_month=DEFAULT_FINE_PER_MON
         # 4. Ensure all TOTAL EXPENSE TO BE PAID formulas include LATE PAYMENT FINE
         formula_updates = ensure_total_expense_formulas(wb)
 
-        if updates_total > 0 or iec_updates_total > 0 or formula_updates > 0 or sheet_summaries:
+        # 5. Ensure INCOME-EXPENSE-CYCLES net formulas do not double-count LATE PAYMENT FEE
+        iec_formula_updates = ensure_iec_net_formulas(wb)
+
+        has_changes = (
+            updates_total > 0
+            or iec_updates_total > 0
+            or formula_updates > 0
+            or iec_formula_updates > 0
+        )
+
+        if dry_run:
+            print(f"\n[DRY RUN] No changes written to '{wb_path.name}'.")
+            print(f"Planned EXPENSE Late Payment Fine updates: {updates_total}")
+            print(f"Planned INCOME-EXPENSE-CYCLES Late Payment Fee updates: {iec_updates_total}")
+            print(f"Planned EXPENSE formula updates: {formula_updates}")
+            print(f"Planned INCOME-EXPENSE-CYCLES net formula updates: {iec_formula_updates}\n")
+        elif has_changes:
             try:
+                if create_backup:
+                    backup_path = _create_backup(wb_path)
+                    print(f"\nCreated backup: '{backup_path}'")
                 wb.save(wb_path)
-                print(f"\nSuccessfully saved updated workbook: '{wb_path.name}'")
+                print(f"Successfully saved updated workbook: '{wb_path.name}'")
                 print(f"Total EXPENSE Late Payment Fine updates applied: {updates_total}")
                 print(f"Total INCOME-EXPENSE-CYCLES Late Payment Fee updates applied: {iec_updates_total}")
-                print(f"Total EXPENSE formula updates applied: {formula_updates}\n")
+                print(f"Total EXPENSE formula updates applied: {formula_updates}")
+                print(f"Total INCOME-EXPENSE-CYCLES net formula updates applied: {iec_formula_updates}\n")
 
-                # On Windows, automatically refresh formula cache via Excel COM so data_only reads work cleanly
-                if sys.platform == "win32":
-                    try:
-                        import win32com.client
-                        excel = win32com.client.Dispatch("Excel.Application")
-                        excel.Visible = False
-                        excel.DisplayAlerts = False
-                        wb_com = excel.Workbooks.Open(str(wb_path.resolve()))
-                        wb_com.Save()
-                        wb_com.Close()
-                        excel.Quit()
-                        print(f"Successfully evaluated and refreshed formula cache via Excel COM for '{wb_path.name}'.\n")
-                    except Exception:
-                        pass
-
-                for sheet_name, col_name, count, flagged, waived, is_curr, is_fut, has_data in sheet_summaries:
-                    print(f"--- Sheet: {sheet_name} (Based on {col_name or 'N/A'}) ---")
-                    if is_curr:
-                        print("  Skipped: Current month (collections still underway for previous month).")
-                    elif is_fut:
-                        print("  Skipped: Future month beyond cutoff date.")
-                    elif not has_data:
-                        print("  Skipped: Previous month has no recorded collection data.")
-                    else:
-                        if flagged:
-                            print(f"  {'Flat':<8} | {'Prev Payment':<15} | {'Net Position (Rs)':<20} | {'Late Fine (Rs)':<15} | {'Enum Reason':<20}")
-                            print("  " + "-" * 92)
-                            for fid, fine, net, paid_prev, reason_str in flagged:
-                                pmt_str = "PAID" if paid_prev else "MISSED"
-                                print(f"  {fid:<8} | {pmt_str:<15} | Rs {net:<17,.2f} | Rs {fine:<13,d} | {reason_str:<20}")
-                        if waived:
-                            print(f"\n  [WAIVED - No Net Dues / Excess Credit]")
-                            print(f"  {'Flat':<8} | {'Prev Payment':<15} | {'Net Position (Rs)':<20} | {'Late Fine (Rs)':<15}")
-                            print("  " + "-" * 70)
-                            for fid, net, paid_prev in waived:
-                                pmt_str = "PAID" if paid_prev else "MISSED"
-                                print(f"  {fid:<8} | {pmt_str:<15} | +Rs {net:<16,.2f} | Rs 0 (WAIVED)")
-                        if not flagged and not waived:
-                            print("  No late payment fines applicable (All flats have positive credit balance).")
-                    print()
-                return True
+                if _refresh_excel_cache(wb_path):
+                    print(f"Successfully evaluated and refreshed formula cache via Excel COM for '{wb_path.name}'.\n")
             except PermissionError:
                 print(f"Error: Could not save '{wb_path.name}'. File is locked/open in Excel.")
                 return False
         else:
-            print("\nNo updates were required.")
-            return True
+            print("\nNo updates were required.\n")
+
+        for sheet_name, col_name, count, flagged, waived, preserved, is_curr, is_fut, has_data in sheet_summaries:
+            print(f"--- Sheet: {sheet_name} (Based on {col_name or 'N/A'}) ---")
+            if is_curr:
+                print("  Skipped: Current month (collections still underway for previous month).")
+            elif is_fut:
+                print("  Skipped: Future month beyond cutoff date.")
+            elif not has_data:
+                print("  Skipped: Previous month has no recorded collection data.")
+            else:
+                if flagged:
+                    print(f"  {'Flat':<8} | {'Prev Payment':<15} | {'Net Position (Rs)':<20} | {'Late Fine (Rs)':<15} | {'Enum Reason':<20}")
+                    print("  " + "-" * 92)
+                    for fid, fine, net, paid_prev, reason_str in flagged:
+                        pmt_str = "PAID" if paid_prev else "MISSED"
+                        print(f"  {fid:<8} | {pmt_str:<15} | Rs {net:<17,.2f} | Rs {fine:<13,d} | {reason_str:<20}")
+                if preserved:
+                    print(f"\n  [PRESERVED - Manual / Compound Fine]")
+                    for fid, existing_val, auto_fine in preserved:
+                        print(f"  {fid:<8} | Existing: {existing_val!r} (Automated calc: Rs {auto_fine})")
+                if waived:
+                    print(f"\n  [WAIVED - No Net Dues / Excess Credit]")
+                    print(f"  {'Flat':<8} | {'Prev Payment':<15} | {'Net Position (Rs)':<20} | {'Late Fine (Rs)':<15}")
+                    print("  " + "-" * 70)
+                    for fid, net, paid_prev in waived:
+                        pmt_str = "PAID" if paid_prev else "MISSED"
+                        print(f"  {fid:<8} | {pmt_str:<15} | +Rs {net:<16,.2f} | Rs 0 (WAIVED)")
+                if not flagged and not waived and not preserved:
+                    print("  No late payment fines applicable (All flats have positive credit balance).")
+            print()
+        return True
     finally:
         wb.close()
 
@@ -611,6 +836,16 @@ def main():
         default=None,
         help="Reference cutoff month in YYYY-MM format (e.g. 2026-08). Defaults to current month."
     )
+    parser.add_argument(
+        "--dry-run", "-n",
+        action="store_true",
+        help="Preview planned updates without modifying or saving the workbook."
+    )
+    parser.add_argument(
+        "--no-backup",
+        action="store_true",
+        help="Skip creating a timestamped backup copy before saving."
+    )
     args = parser.parse_args()
 
     wb_path = args.accounts_file
@@ -620,7 +855,13 @@ def main():
             print("Error: Could not resolve default workbook path from db/workbooks.json")
             sys.exit(1)
 
-    success = update_late_payment_fines(wb_path, fine_per_month=args.fine, as_of_date=args.as_of)
+    success = update_late_payment_fines(
+        wb_path,
+        fine_per_month=args.fine,
+        as_of_date=args.as_of,
+        dry_run=args.dry_run,
+        create_backup=not args.no_backup,
+    )
     sys.exit(0 if success else 1)
 
 if __name__ == "__main__":
