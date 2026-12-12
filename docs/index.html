@@ -194,6 +194,71 @@
       background: var(--select-bg);
       max-width: 100%;
     }
+    .field select:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      color: var(--muted);
+    }
+    .mode-switch-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .mode-switch-group.hidden {
+      display: none;
+    }
+    .mode-slider {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card-bg);
+      flex: 0 0 auto;
+      user-select: none;
+    }
+    .mode-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: calc(50% - 2px);
+      height: calc(100% - 4px);
+      border-radius: 999px;
+      background: #15803d;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      z-index: 0;
+    }
+    .mode-slider[data-mode="retro"] .mode-thumb {
+      transform: translateX(100%);
+      background: #d97706;
+    }
+    .mode-option {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      padding: 4px 12px;
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+      opacity: 0.6;
+      cursor: pointer;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+    .mode-option.active {
+      color: #ffffff;
+      opacity: 1;
+      font-weight: 700;
+    }
+    .mode-slider[data-mode="retro"] + .field select:not(:disabled) {
+      border-color: #d97706;
+    }
     .flat-details {
       display: flex;
       align-items: center;
@@ -704,6 +769,12 @@
         flex: 1 1 140px;
         min-width: 0;
       }
+      .mode-switch-group {
+        flex: 1 1 100%;
+      }
+      .mode-switch-group .field {
+        flex: 1 1 120px;
+      }
       .control-stack .field select {
         width: 100%;
       }
@@ -906,11 +977,18 @@
               <option value="">Loading...</option>
             </select>
           </div>
-          <div class="field hidden" id="snapshot-select-field">
-            <label for="snapshot-select">Snapshot</label>
-            <select id="snapshot-select" title="Select workbook snapshot (Latest or Retro)">
-              <option value="">Latest (Published)</option>
-            </select>
+          <div class="mode-switch-group hidden" id="mode-switch-group">
+            <div class="mode-slider" id="mode-slider" data-mode="latest" role="group" aria-label="Statement Version">
+              <span class="mode-thumb" aria-hidden="true"></span>
+              <button type="button" class="mode-option active" id="mode-latest-btn" data-mode="latest" aria-pressed="true">Latest</button>
+              <button type="button" class="mode-option" id="mode-retro-btn" data-mode="retro" aria-pressed="false">Retro</button>
+            </div>
+            <div class="field" id="snapshot-select-field">
+              <label for="snapshot-select">Published Date</label>
+              <select id="snapshot-select" title="Select historical published date" disabled>
+                <option value="">Past date…</option>
+              </select>
+            </div>
           </div>
           <div class="field">
             <label for="view-select">View</label>
@@ -1264,6 +1342,10 @@
     });
 
     const fySelect = document.getElementById("fy-select");
+    const modeSwitchGroup = document.getElementById("mode-switch-group");
+    const modeSlider = document.getElementById("mode-slider");
+    const modeLatestBtn = document.getElementById("mode-latest-btn");
+    const modeRetroBtn = document.getElementById("mode-retro-btn");
     const snapshotSelect = document.getElementById("snapshot-select");
     const snapshotSelectField = document.getElementById("snapshot-select-field");
     const retroBanner = document.getElementById("retro-banner");
@@ -2120,9 +2202,19 @@
       canvas.parentElement.appendChild(legend);
     }
 
+    function updateSliderVisual(mode) {
+      const isRetro = mode === "retro";
+      modeSlider.dataset.mode = isRetro ? "retro" : "latest";
+      modeLatestBtn.classList.toggle("active", !isRetro);
+      modeRetroBtn.classList.toggle("active", isRetro);
+      modeLatestBtn.setAttribute("aria-pressed", String(!isRetro));
+      modeRetroBtn.setAttribute("aria-pressed", String(isRetro));
+      snapshotSelect.disabled = !isRetro;
+    }
+
     function populateSnapshotSelect(fyKey) {
       const snapshots = (retroManifest && retroManifest.snapshots_by_fy && retroManifest.snapshots_by_fy[fyKey]) || [];
-      snapshotSelect.innerHTML = '<option value="">Latest (Published)</option>';
+      snapshotSelect.innerHTML = '<option value="">Past date…</option>';
       for (const snap of snapshots) {
         const option = document.createElement("option");
         option.value = snap.file;
@@ -2132,11 +2224,33 @@
         snapshotSelect.appendChild(option);
       }
       snapshotSelect.value = "";
+      updateSliderVisual("latest");
       if (snapshots.length > 0) {
-        snapshotSelectField.classList.remove("hidden");
+        modeSwitchGroup.classList.remove("hidden");
       } else {
-        snapshotSelectField.classList.add("hidden");
+        modeSwitchGroup.classList.add("hidden");
       }
+    }
+
+    async function switchToLatest(options = { preserveFlat: true }) {
+      activeSnapshotMeta = null;
+      snapshotSelect.value = "";
+      updateSliderVisual("latest");
+      await loadFYData(fySelect.value, { preserveFlat: options.preserveFlat, isRetro: false });
+    }
+
+    async function switchToRetro(preferredFile = "") {
+      const firstRetroOption = Array.from(snapshotSelect.options).find((o) => o.value);
+      if (!firstRetroOption) return;
+      const targetFile = preferredFile || snapshotSelect.value || firstRetroOption.value;
+      snapshotSelect.value = targetFile;
+      updateSliderVisual("retro");
+      const opt = snapshotSelect.options[snapshotSelect.selectedIndex];
+      activeSnapshotMeta = {
+        label: opt ? opt.dataset.label : "",
+        source: opt ? opt.dataset.source : "",
+      };
+      await loadFYData(targetFile, { preserveFlat: true, isRetro: true });
     }
 
     function updateRetroBanner(payload, isRetro) {
@@ -2269,20 +2383,36 @@
       }
     });
 
+    modeLatestBtn.addEventListener("click", async () => {
+      if (modeSlider.dataset.mode === "latest") return;
+      try {
+        await switchToLatest({ preserveFlat: true });
+      } catch (error) {
+        console.error(error);
+        emptyState.textContent = "Could not load data for the latest dataset.";
+        emptyState.classList.remove("hidden");
+      }
+    });
+
+    modeRetroBtn.addEventListener("click", async () => {
+      if (modeSlider.dataset.mode === "retro") return;
+      try {
+        await switchToRetro();
+      } catch (error) {
+        console.error(error);
+        emptyState.textContent = "Could not load data for the selected retro snapshot.";
+        emptyState.classList.remove("hidden");
+      }
+    });
+
     snapshotSelect.addEventListener("change", async (event) => {
       try {
         const selectedFile = event.target.value;
         if (!selectedFile) {
-          activeSnapshotMeta = null;
-          await loadFYData(fySelect.value, { preserveFlat: true, isRetro: false });
+          await switchToLatest({ preserveFlat: true });
           return;
         }
-        const opt = event.target.options[event.target.selectedIndex];
-        activeSnapshotMeta = {
-          label: opt ? opt.dataset.label : "",
-          source: opt ? opt.dataset.source : "",
-        };
-        await loadFYData(selectedFile, { preserveFlat: true, isRetro: true });
+        await switchToRetro(selectedFile);
       } catch (error) {
         console.error(error);
         emptyState.textContent = "Could not load data for the selected retro snapshot.";
@@ -2292,9 +2422,7 @@
 
     retroResetBtn.addEventListener("click", async () => {
       try {
-        snapshotSelect.value = "";
-        activeSnapshotMeta = null;
-        await loadFYData(fySelect.value, { preserveFlat: true, isRetro: false });
+        await switchToLatest({ preserveFlat: true });
       } catch (error) {
         console.error(error);
       }
