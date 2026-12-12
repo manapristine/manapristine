@@ -438,15 +438,11 @@
       }
       .masthead,
       .controls,
-      .retro-banner,
       .metrics,
       .empty,
       .actions,
       .btn {
         box-shadow: none;
-      }
-      .retro-banner {
-        display: none !important;
       }
       body.print-flat .defaulters,
       body.print-flat .excess-section,
@@ -669,50 +665,6 @@
     }
     .hidden {
       display: none;
-    }
-    .retro-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 8px 14px;
-      border-radius: 14px;
-      border: 1px solid #d97706;
-      background: rgba(217, 119, 6, 0.12);
-      color: var(--ink);
-      font-size: 0.78rem;
-      flex-wrap: wrap;
-    }
-    .retro-banner-text {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .retro-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #d97706;
-      color: #ffffff;
-      font-size: 0.62rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .retro-reset-btn {
-      border: 1px solid #d97706;
-      border-radius: 999px;
-      padding: 4px 12px;
-      background: var(--card-bg);
-      color: var(--ink);
-      font: inherit;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .retro-reset-btn:hover {
-      background: rgba(217, 119, 6, 0.18);
     }
     @media (max-width: 960px) {
       .page {
@@ -1020,14 +972,6 @@
             <span class="value" id="closing-status-top"></span>
           </article>
         </div>
-      </section>
-
-      <section id="retro-banner" class="retro-banner hidden" role="status">
-        <div class="retro-banner-text">
-          <span class="retro-pill">Retro View</span>
-          <span id="retro-banner-info"></span>
-        </div>
-        <button id="retro-reset-btn" class="retro-reset-btn" type="button">Back to Latest</button>
       </section>
 
       <section id="statement" class="hidden">
@@ -1348,9 +1292,6 @@
     const modeRetroBtn = document.getElementById("mode-retro-btn");
     const snapshotSelect = document.getElementById("snapshot-select");
     const snapshotSelectField = document.getElementById("snapshot-select-field");
-    const retroBanner = document.getElementById("retro-banner");
-    const retroBannerInfo = document.getElementById("retro-banner-info");
-    const retroResetBtn = document.getElementById("retro-reset-btn");
     const flatSelect = document.getElementById("flat-select");
     const viewSelect = document.getElementById("view-select");
     const flatSelectField = document.getElementById("flat-select-field");
@@ -2253,17 +2194,6 @@
       await loadFYData(targetFile, { preserveFlat: true, isRetro: true });
     }
 
-    function updateRetroBanner(payload, isRetro) {
-      if (!isRetro) {
-        retroBanner.classList.add("hidden");
-        retroBannerInfo.textContent = "";
-        return;
-      }
-      const label = payload.snapshot_label || (activeSnapshotMeta && activeSnapshotMeta.label) || "earlier date";
-      retroBannerInfo.textContent = `Viewing statement published on ${label}`;
-      retroBanner.classList.remove("hidden");
-    }
-
     async function loadFYData(dataFile, options = {}) {
       const requestId = ++loadRequestId;
       const previousFlat = options.preserveFlat ? flatSelect.value : "";
@@ -2308,7 +2238,6 @@
         metaCutoffLabel.textContent = "Collection Considered Till";
         metaCurrentMonth.textContent = "Not available";
       }
-      updateRetroBanner(payload, isRetro);
 
       flatSelect.innerHTML = '<option value="">Choose a flat</option>';
       for (const report of reports) {
@@ -2417,14 +2346,6 @@
         console.error(error);
         emptyState.textContent = "Could not load data for the selected retro snapshot.";
         emptyState.classList.remove("hidden");
-      }
-    });
-
-    retroResetBtn.addEventListener("click", async () => {
-      try {
-        await switchToLatest({ preserveFlat: true });
-      } catch (error) {
-        console.error(error);
       }
     });
 
