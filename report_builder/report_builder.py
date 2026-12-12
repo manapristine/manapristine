@@ -52,6 +52,7 @@ Exit Codes:
   1: Failure (missing required files or invalid workbook configuration)
 """
 
+import argparse
 import csv
 import hashlib
 import json
@@ -71,6 +72,13 @@ WORKBOOKS_JSON = PROJECT_ROOT / "db" / "workbooks.json"
 MEMBERS_CSV = PROJECT_ROOT / "db" / "members.csv"
 OCCUPANTS_CSV = PROJECT_ROOT / "db" / "occupants.csv"
 OUTPUT_DIR = PROJECT_ROOT / "docs"
+RETRO_DIR = OUTPUT_DIR / "retro"
+RETRO_MANIFEST = OUTPUT_DIR / "retro-manifest.json"
+ACCOUNT_WORKBOOK_RE = re.compile(
+    r"^(\d{4})-(\d{4})-INCOME-EXPENDITURE-ACCOUNT-(.+)\.xlsx$",
+    re.IGNORECASE,
+)
+SNAPSHOT_DATE_RE = re.compile(r"^(\d{1,2})\.(\d{1,2})\.(\d{2,4})(?:-(.+))?$")
 
 
 @dataclass(frozen=True)
@@ -178,6 +186,7 @@ def write_report_dataset(
     financial_year: str,
     annual_expense_details: list[dict[str, Any]] | None = None,
     cutoff_date: str | None = None,
+    extra_metadata: dict[str, Any] | None = None,
 ) -> None:
     payload = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
@@ -187,6 +196,8 @@ def write_report_dataset(
         "report_count": len(reports),
         "reports": reports,
     }
+    if extra_metadata:
+        payload.update(extra_metadata)
     if annual_expense_details is not None:
         payload["annual_expense_details"] = annual_expense_details
     output_json.parent.mkdir(parents=True, exist_ok=True)
@@ -874,7 +885,199 @@ def load_annual_expense_details(workbook_path: Path) -> list[dict[str, Any]]:
         workbook.close()
 
 
-def main() -> int:
+def parse_account_workbook_filename(filename: str) -> tuple[str, str, str, str] | None:
+    """Parse FY, raw tag, ISO date, and human label from an account workbook filename."""
+    match = ACCOUNT_WORKBOOK_RE.match(filename)
+    if not match:
+        return None
+    start_year, end_year, tag = match.groups()
+    fy_key = f"{start_year}-{end_year[-2:]}"
+
+    date_match = SNAPSHOT_DATE_RE.match(tag)
+    sort_date = ""
+    label = tag
+    if date_match:
+        month_s, day_s, year_s, variant = date_match.groups()
+        year = 2000 + int(year_s) if len(year_s) == 2 else int(year_s)
+        try:
+            dt = datetime(year, int(month_s), int(day_s))
+            sort_date = dt.strftime("%Y-%m-%d")
+            date_label = dt.strftime("%d %b %Y")
+            label = f"{date_label} ({variant})" if variant else date_label
+        except ValueError:
+            pass
+    return fy_key, tag, sort_date, label
+
+
+def discover_retro_workbooks(workbooks_config: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    """Find historical account workbooks sitting alongside active workbooks in db/workbooks.json."""
+    active_paths: set[Path] = set()
+    search_dirs: set[Path] = set()
+    configured_fys: set[str] = set()
+
+    for fy_key, entry in workbooks_config.items():
+        if fy_key == "portal_password" or not isinstance(entry, dict) or "workbook" not in entry:
+            continue
+        configured_fys.add(fy_key)
+        wb_path = (PROJECT_ROOT / entry["workbook"]).resolve()
+        active_paths.add(wb_path)
+        if wb_path.parent.exists():
+            search_dirs.add(wb_path.parent)
+
+    discovered: dict[str, list[dict[str, Any]]] = {fy: [] for fy in configured_fys}
+    seen_files: set[Path] = set()
+
+    for directory in sorted(search_dirs):
+        for candidate in sorted(directory.glob("*.xlsx")):
+            if candidate.name.startswith("~$"):
+                continue
+            resolved = candidate.resolve()
+            if resolved in active_paths or resolved in seen_files:
+                continue
+            seen_files.add(resolved)
+
+            parsed = parse_account_workbook_filename(candidate.name)
+            if not parsed:
+                continue
+            fy_key, tag, sort_date, label = parsed
+            safe_slug = re.sub(r"[^A-Za-z0-9._-]+", "-", f"{fy_key}--{tag}").strip("-")
+            discovered.setdefault(fy_key, []).append(
+                {
+                    "fy": fy_key,
+                    "tag": tag,
+                    "date": sort_date,
+                    "label": label,
+                    "slug": safe_slug,
+                    "workbook_path": candidate,
+                    "source": candidate.name,
+                }
+            )
+
+    for fy_key, items in discovered.items():
+        items.sort(
+            key=lambda item: (
+                item["date"] or item["workbook_path"].stat().st_mtime.__str__(),
+                item["tag"],
+                item["source"],
+            ),
+            reverse=True,
+        )
+    return discovered
+
+
+def is_retro_cache_fresh(target_json: Path, dependencies: list[Path]) -> bool:
+    """Return True if the cached retro JSON exists and is newer than all source dependencies."""
+    if not target_json.exists():
+        return False
+    target_mtime = target_json.stat().st_mtime
+    for dep in dependencies:
+        if dep.exists() and dep.stat().st_mtime > target_mtime:
+            return False
+    return True
+
+
+def build_retro_snapshots(
+    workbooks_config: dict[str, Any],
+    flat_requests: list[dict[str, str]],
+    occupants: dict[str, str],
+    rebuild: bool = False,
+) -> Path:
+    """Build isolated retro snapshot JSONs under docs/retro/ and write docs/retro-manifest.json."""
+    RETRO_DIR.mkdir(parents=True, exist_ok=True)
+    discovered = discover_retro_workbooks(workbooks_config)
+    manifest_by_fy: dict[str, list[dict[str, str]]] = {}
+    active_retro_files: set[Path] = set()
+
+    for fy_key in sorted(discovered.keys()):
+        fy_entries: list[dict[str, str]] = []
+        for item in discovered[fy_key]:
+            wb_path: Path = item["workbook_path"]
+            retro_filename = f"{item['slug']}.json"
+            retro_output = RETRO_DIR / retro_filename
+            rel_file = f"retro/{retro_filename}"
+
+            deps = [wb_path, MEMBERS_CSV, OCCUPANTS_CSV]
+            if not rebuild and is_retro_cache_fresh(retro_output, deps):
+                active_retro_files.add(retro_output.resolve())
+                fy_entries.append(
+                    {
+                        "label": item["label"],
+                        "date": item["date"],
+                        "source": item["source"],
+                        "file": rel_file,
+                    }
+                )
+                continue
+
+            try:
+                reports, _, financial_year = generate_reports(
+                    workbook_path=wb_path,
+                    sheet_name=DEFAULT_SHEET,
+                    flat_requests=flat_requests,
+                    occupants=occupants,
+                )
+                annual_expense_details = load_annual_expense_details(wb_path)
+                write_report_dataset(
+                    reports=reports,
+                    output_json=retro_output,
+                    financial_year=financial_year if financial_year != "Unknown" else fy_key,
+                    annual_expense_details=annual_expense_details,
+                    cutoff_date=None,
+                    extra_metadata={
+                        "snapshot_date": item["date"] or None,
+                        "snapshot_label": item["label"],
+                        "source_workbook": item["source"],
+                    },
+                )
+                active_retro_files.add(retro_output.resolve())
+                fy_entries.append(
+                    {
+                        "label": item["label"],
+                        "date": item["date"],
+                        "source": item["source"],
+                        "file": rel_file,
+                    }
+                )
+                print(f"Retro FY {fy_key} [{item['label']}]: generated {len(reports)} report(s) at {retro_output}")
+            except Exception as exc:
+                print(f"Warning: skipping retro workbook '{wb_path.name}': {exc}")
+
+        if fy_entries:
+            manifest_by_fy[fy_key] = fy_entries
+
+    # Prune stale retro JSON files that no longer have a matching source workbook
+    for existing in RETRO_DIR.glob("*.json"):
+        if existing.resolve() not in active_retro_files:
+            existing.unlink()
+
+    retro_manifest = {
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "snapshots_by_fy": manifest_by_fy,
+    }
+    RETRO_MANIFEST.write_text(json.dumps(retro_manifest, indent=2), encoding="utf-8")
+    print(f"Retro manifest written to {RETRO_MANIFEST}")
+    return RETRO_MANIFEST
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Generate financial report JSON datasets for the Mana Pristine portal."
+    )
+    parser.add_argument(
+        "--rebuild-retro",
+        action="store_true",
+        help="Force regeneration of all historical snapshot JSONs under docs/retro/.",
+    )
+    parser.add_argument(
+        "--skip-retro",
+        action="store_true",
+        help="Skip scanning and generating historical snapshot JSONs.",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
     workbooks_config: dict[str, Any] = json.loads(WORKBOOKS_JSON.read_text(encoding="utf-8"))
     portal_password = workbooks_config.get("portal_password")
     
@@ -914,6 +1117,14 @@ def main() -> int:
     manifest_path = OUTPUT_DIR / "report-manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"Manifest written to {manifest_path}")
+
+    if not args.skip_retro:
+        build_retro_snapshots(
+            workbooks_config=workbooks_config,
+            flat_requests=flat_requests,
+            occupants=occupants,
+            rebuild=args.rebuild_retro,
+        )
     
     if portal_password:
         update_portal_password(portal_password)

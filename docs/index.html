@@ -356,11 +356,15 @@
       }
       .masthead,
       .controls,
+      .retro-banner,
       .metrics,
       .empty,
       .actions,
       .btn {
         box-shadow: none;
+      }
+      .retro-banner {
+        display: none !important;
       }
       body.print-flat .defaulters,
       body.print-flat .excess-section,
@@ -584,6 +588,50 @@
     .hidden {
       display: none;
     }
+    .retro-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 1px solid #d97706;
+      background: rgba(217, 119, 6, 0.12);
+      color: var(--ink);
+      font-size: 0.78rem;
+      flex-wrap: wrap;
+    }
+    .retro-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .retro-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .retro-reset-btn {
+      border: 1px solid #d97706;
+      border-radius: 999px;
+      padding: 4px 12px;
+      background: var(--card-bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .retro-reset-btn:hover {
+      background: rgba(217, 119, 6, 0.18);
+    }
     @media (max-width: 960px) {
       .page {
         padding: 12px 10px 16px;
@@ -628,9 +676,10 @@
       }
       .control-stack {
         width: 100%;
+        flex-wrap: wrap;
       }
       .control-stack .field {
-        flex: 1;
+        flex: 1 1 140px;
         min-width: 0;
       }
       .control-stack .field select {
@@ -816,7 +865,7 @@
               <span class="value" id="meta-financial-year">Loading...</span>
             </div>
             <div>
-              <span class="label">Collection Considered Till</span>
+              <span class="label" id="meta-cutoff-label">Collection Considered Till</span>
               <span class="value" id="meta-current-month">Loading...</span>
             </div>
           </div>
@@ -830,6 +879,12 @@
             <label for="fy-select">Financial Year</label>
             <select id="fy-select">
               <option value="">Loading...</option>
+            </select>
+          </div>
+          <div class="field hidden" id="snapshot-select-field">
+            <label for="snapshot-select">Snapshot</label>
+            <select id="snapshot-select" title="Select workbook snapshot (Latest or Retro)">
+              <option value="">Latest (Published)</option>
             </select>
           </div>
           <div class="field">
@@ -865,6 +920,14 @@
         <div class="actions">
           <button id="export-pdf" class="btn" type="button">Export Flat PDF</button>
         </div>
+      </section>
+
+      <section id="retro-banner" class="retro-banner hidden" role="status">
+        <div class="retro-banner-text">
+          <span class="retro-pill">Retro View</span>
+          <span id="retro-banner-info"></span>
+        </div>
+        <button id="retro-reset-btn" class="retro-reset-btn" type="button">Back to Latest</button>
       </section>
 
       <section id="statement" class="hidden">
@@ -1056,7 +1119,7 @@
         <div class="defaulters-head">
           <div>
             <h2>Defaulters</h2>
-            <p>Flats with outstanding dues as per the latest generated dataset.</p>
+            <p id="defaulters-subtitle">Flats with outstanding dues as per the latest generated dataset.</p>
           </div>
           <div class="defaulters-actions">
             <div class="pending-total">
@@ -1098,7 +1161,7 @@
         <div class="defaulters-head">
           <div>
             <h2>Excess Payments</h2>
-            <p>Flats that have paid more than their expenses for the current financial year.</p>
+            <p id="excess-subtitle">Flats that have paid more than their expenses for the current financial year.</p>
           </div>
           <div class="defaulters-actions">
             <div class="pending-total">
@@ -1179,6 +1242,11 @@
     });
 
     const fySelect = document.getElementById("fy-select");
+    const snapshotSelect = document.getElementById("snapshot-select");
+    const snapshotSelectField = document.getElementById("snapshot-select-field");
+    const retroBanner = document.getElementById("retro-banner");
+    const retroBannerInfo = document.getElementById("retro-banner-info");
+    const retroResetBtn = document.getElementById("retro-reset-btn");
     const flatSelect = document.getElementById("flat-select");
     const viewSelect = document.getElementById("view-select");
     const flatSelectField = document.getElementById("flat-select-field");
@@ -1189,6 +1257,7 @@
     const defaultersSection = document.querySelector(".defaulters:not(.excess-section)");
     const excessSection = document.querySelector(".excess-section");
     const emptyState = document.getElementById("empty-state");
+    const metaCutoffLabel = document.getElementById("meta-cutoff-label");
     const metaCurrentMonth = document.getElementById("meta-current-month");
     const defaultersBody = document.getElementById("defaulters-body");
     const totalPending = document.getElementById("total-pending");
@@ -1198,6 +1267,16 @@
     let reports = [];
     let financialYear = "";
     let manifest = null;
+    let retroManifest = null;
+    let activeSnapshotMeta = null;
+    let loadRequestId = 0;
+
+    function clearCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
 
     function cssVar(name) {
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -1241,6 +1320,7 @@
       defaultersBody.innerHTML = "";
 
       if (defaulters.length === 0) {
+        clearCanvas("defaulters-chart");
         const tr = document.createElement("tr");
         tr.innerHTML = `<td colspan="4">No defaulters in the current dataset.</td>`;
         defaultersBody.appendChild(tr);
@@ -1358,6 +1438,7 @@
       excessBody.innerHTML = "";
 
       if (excess.length === 0) {
+        clearCanvas("excess-chart");
         const tr = document.createElement("tr");
         tr.innerHTML = `<td colspan="4">No flats with excess payments in the current dataset.</td>`;
         excessBody.appendChild(tr);
@@ -2017,25 +2098,84 @@
       canvas.parentElement.appendChild(legend);
     }
 
-    async function loadFYData(dataFile) {
+    function populateSnapshotSelect(fyKey) {
+      const snapshots = (retroManifest && retroManifest.snapshots_by_fy && retroManifest.snapshots_by_fy[fyKey]) || [];
+      snapshotSelect.innerHTML = '<option value="">Latest (Published)</option>';
+      for (const snap of snapshots) {
+        const option = document.createElement("option");
+        option.value = snap.file;
+        option.textContent = `Retro: ${snap.label}`;
+        option.dataset.label = snap.label || "";
+        option.dataset.source = snap.source || "";
+        snapshotSelect.appendChild(option);
+      }
+      snapshotSelect.value = "";
+      if (snapshots.length > 0) {
+        snapshotSelectField.classList.remove("hidden");
+      } else {
+        snapshotSelectField.classList.add("hidden");
+      }
+    }
+
+    function updateRetroBanner(payload, isRetro) {
+      if (!isRetro) {
+        retroBanner.classList.add("hidden");
+        retroBannerInfo.textContent = "";
+        return;
+      }
+      const label = payload.snapshot_label || (activeSnapshotMeta && activeSnapshotMeta.label) || "Historical snapshot";
+      const source = payload.source_workbook || (activeSnapshotMeta && activeSnapshotMeta.source) || "";
+      retroBannerInfo.textContent = source
+        ? `Viewing historical snapshot: ${label} (${source})`
+        : `Viewing historical snapshot: ${label}`;
+      retroBanner.classList.remove("hidden");
+    }
+
+    async function loadFYData(dataFile, options = {}) {
+      const requestId = ++loadRequestId;
+      const previousFlat = options.preserveFlat ? flatSelect.value : "";
       const response = await fetch(`./${dataFile}`, { cache: "no-store" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
+      if (requestId !== loadRequestId) return;
+
       reports = (payload.reports || []).slice().sort((a, b) => a.flat.localeCompare(b.flat, undefined, { numeric: true }));
       window._annualExpenseDetails = payload.annual_expense_details || [];
       financialYear = payload.financial_year || "";
-      document.getElementById("fy-subtitle").textContent = financialYear ? `Financial Year ${financialYear}` : "";
+      const isRetro = Boolean(options.isRetro || payload.snapshot_label);
+      const snapshotLabel = payload.snapshot_label || (activeSnapshotMeta && activeSnapshotMeta.label) || "";
+      const printFyText = isRetro && snapshotLabel ? `${financialYear} (Retro: ${snapshotLabel})` : financialYear;
+
+      document.getElementById("fy-subtitle").textContent = isRetro && snapshotLabel
+        ? `Financial Year ${financialYear} — Retro: ${snapshotLabel}`
+        : (financialYear ? `Financial Year ${financialYear}` : "");
       document.getElementById("meta-financial-year").textContent = financialYear || "N/A";
-      document.getElementById("print-flat-fy").textContent = financialYear;
-      document.getElementById("print-agg-fy").textContent = financialYear;
-      document.getElementById("print-def-fy").textContent = financialYear;
-      document.getElementById("print-exc-fy").textContent = financialYear;
+      document.getElementById("print-flat-fy").textContent = printFyText;
+      document.getElementById("print-agg-fy").textContent = printFyText;
+      document.getElementById("print-def-fy").textContent = printFyText;
+      document.getElementById("print-exc-fy").textContent = printFyText;
       document.getElementById("agg-monthly-title").textContent = `Month-wise Aggregate (FY ${financialYear})`;
       document.getElementById("agg-expense-title").textContent = `Breakdown of Annual Fixed Expenses (FY ${financialYear})`;
+      document.getElementById("defaulters-subtitle").textContent = isRetro && snapshotLabel
+        ? `Flats with outstanding dues as of historical snapshot ${snapshotLabel}.`
+        : "Flats with outstanding dues as per the latest generated dataset.";
+      document.getElementById("excess-subtitle").textContent = isRetro && snapshotLabel
+        ? `Flats with excess payments as of historical snapshot ${snapshotLabel}.`
+        : "Flats that have paid more than their expenses for the current financial year.";
       const cutoffDate = payload.cutoff_date
         ? new Date(payload.cutoff_date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })
         : "";
-      metaCurrentMonth.textContent = cutoffDate || "Not available";
+      if (cutoffDate) {
+        metaCutoffLabel.textContent = "Collection Considered Till";
+        metaCurrentMonth.textContent = cutoffDate;
+      } else if (isRetro) {
+        metaCutoffLabel.textContent = "Snapshot Version";
+        metaCurrentMonth.textContent = snapshotLabel || "Historical";
+      } else {
+        metaCutoffLabel.textContent = "Collection Considered Till";
+        metaCurrentMonth.textContent = "Not available";
+      }
+      updateRetroBanner(payload, isRetro);
 
       flatSelect.innerHTML = '<option value="">Choose a flat</option>';
       for (const report of reports) {
@@ -2046,9 +2186,14 @@
       }
 
       if (reports.length > 0) {
-        flatSelect.value = reports[0].flat;
+        const hasPreviousFlat = previousFlat && reports.some((r) => r.flat === previousFlat);
+        flatSelect.value = hasPreviousFlat ? previousFlat : reports[0].flat;
         switchView(viewSelect.value);
       } else {
+        statement.classList.add("hidden");
+        aggregatesSection.classList.add("hidden");
+        defaultersSection.classList.add("hidden");
+        excessSection.classList.add("hidden");
         emptyState.textContent = "No report data found for this financial year.";
         emptyState.classList.remove("hidden");
       }
@@ -2060,17 +2205,29 @@
         const manifestResp = await fetch("./report-manifest.json", { cache: "no-store" });
         if (!manifestResp.ok) throw new Error(`HTTP ${manifestResp.status}`);
         manifest = await manifestResp.json();
+        try {
+          const retroResp = await fetch("./retro-manifest.json", { cache: "no-store" });
+          if (retroResp.ok) {
+            retroManifest = await retroResp.json();
+          }
+        } catch (retroError) {
+          console.warn("Retro manifest unavailable:", retroError);
+        }
+
         const fyList = manifest.financial_years || [];
         fySelect.innerHTML = "";
         for (const entry of fyList) {
           const option = document.createElement("option");
           option.value = entry.file;
           option.textContent = `FY ${entry.fy}`;
+          option.dataset.fy = entry.fy;
           fySelect.appendChild(option);
         }
         if (fyList.length > 0) {
-          fySelect.value = fyList[fyList.length - 1].file;
-          await loadFYData(fyList[fyList.length - 1].file);
+          const defaultEntry = fyList[fyList.length - 1];
+          fySelect.value = defaultEntry.file;
+          populateSnapshotSelect(defaultEntry.fy);
+          await loadFYData(defaultEntry.file);
         }
       } catch (error) {
         console.error(error);
@@ -2081,11 +2238,46 @@
 
     fySelect.addEventListener("change", async (event) => {
       try {
+        const selectedOption = event.target.options[event.target.selectedIndex];
+        const fyKey = selectedOption ? selectedOption.dataset.fy : "";
+        activeSnapshotMeta = null;
+        populateSnapshotSelect(fyKey);
         await loadFYData(event.target.value);
       } catch (error) {
         console.error(error);
         emptyState.textContent = "Could not load data for the selected financial year.";
         emptyState.classList.remove("hidden");
+      }
+    });
+
+    snapshotSelect.addEventListener("change", async (event) => {
+      try {
+        const selectedFile = event.target.value;
+        if (!selectedFile) {
+          activeSnapshotMeta = null;
+          await loadFYData(fySelect.value, { preserveFlat: true, isRetro: false });
+          return;
+        }
+        const opt = event.target.options[event.target.selectedIndex];
+        activeSnapshotMeta = {
+          label: opt ? opt.dataset.label : "",
+          source: opt ? opt.dataset.source : "",
+        };
+        await loadFYData(selectedFile, { preserveFlat: true, isRetro: true });
+      } catch (error) {
+        console.error(error);
+        emptyState.textContent = "Could not load data for the selected retro snapshot.";
+        emptyState.classList.remove("hidden");
+      }
+    });
+
+    retroResetBtn.addEventListener("click", async () => {
+      try {
+        snapshotSelect.value = "";
+        activeSnapshotMeta = null;
+        await loadFYData(fySelect.value, { preserveFlat: true, isRetro: false });
+      } catch (error) {
+        console.error(error);
       }
     });
 
