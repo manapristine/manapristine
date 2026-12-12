@@ -2124,7 +2124,7 @@
       for (const snap of snapshots) {
         const option = document.createElement("option");
         option.value = snap.file;
-        option.textContent = `Retro: ${snap.label}`;
+        option.textContent = snap.label;
         option.dataset.label = snap.label || "";
         option.dataset.source = snap.source || "";
         snapshotSelect.appendChild(option);
@@ -2143,11 +2143,8 @@
         retroBannerInfo.textContent = "";
         return;
       }
-      const label = payload.snapshot_label || (activeSnapshotMeta && activeSnapshotMeta.label) || "Historical snapshot";
-      const source = payload.source_workbook || (activeSnapshotMeta && activeSnapshotMeta.source) || "";
-      retroBannerInfo.textContent = source
-        ? `Viewing historical snapshot: ${label} (${source})`
-        : `Viewing historical snapshot: ${label}`;
+      const label = payload.snapshot_label || (activeSnapshotMeta && activeSnapshotMeta.label) || "earlier date";
+      retroBannerInfo.textContent = `Viewing statement published on ${label}`;
       retroBanner.classList.remove("hidden");
     }
 
@@ -2164,10 +2161,10 @@
       financialYear = payload.financial_year || "";
       const isRetro = Boolean(options.isRetro || payload.snapshot_label);
       const snapshotLabel = payload.snapshot_label || (activeSnapshotMeta && activeSnapshotMeta.label) || "";
-      const printFyText = isRetro && snapshotLabel ? `${financialYear} (Retro: ${snapshotLabel})` : financialYear;
+      const printFyText = isRetro && snapshotLabel ? `${financialYear} (Published ${snapshotLabel})` : financialYear;
 
       document.getElementById("fy-subtitle").textContent = isRetro && snapshotLabel
-        ? `Financial Year ${financialYear} — Retro: ${snapshotLabel}`
+        ? `Financial Year ${financialYear} — Published ${snapshotLabel}`
         : (financialYear ? `Financial Year ${financialYear}` : "");
       document.getElementById("meta-financial-year").textContent = financialYear || "N/A";
       document.getElementById("print-flat-fy").textContent = printFyText;
@@ -2177,10 +2174,10 @@
       document.getElementById("agg-monthly-title").textContent = `Month-wise Aggregate (FY ${financialYear})`;
       document.getElementById("agg-expense-title").textContent = `Breakdown of Annual Fixed Expenses (FY ${financialYear})`;
       document.getElementById("defaulters-subtitle").textContent = isRetro && snapshotLabel
-        ? `Flats with outstanding dues as of historical snapshot ${snapshotLabel}.`
+        ? `Flats with outstanding dues as published on ${snapshotLabel}.`
         : "Flats with outstanding dues as per the latest generated dataset.";
       document.getElementById("excess-subtitle").textContent = isRetro && snapshotLabel
-        ? `Flats with excess payments as of historical snapshot ${snapshotLabel}.`
+        ? `Flats with excess payments as published on ${snapshotLabel}.`
         : "Flats that have paid more than their expenses for the current financial year.";
       const cutoffDate = payload.cutoff_date
         ? new Date(payload.cutoff_date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })
@@ -2189,7 +2186,7 @@
         metaCutoffLabel.textContent = "Collection Considered Till";
         metaCurrentMonth.textContent = cutoffDate;
       } else if (isRetro) {
-        metaCutoffLabel.textContent = "Snapshot Version";
+        metaCutoffLabel.textContent = "Published Date";
         metaCurrentMonth.textContent = snapshotLabel || "Historical";
       } else {
         metaCutoffLabel.textContent = "Collection Considered Till";

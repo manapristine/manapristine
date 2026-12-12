@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T17:51:33",
+  "generated_at": "2026-12-12T18:44:43",
   "financial_year": "2026-27",
   "cutoff_date": null,
   "sheet": "INCOME-EXPENSE-CYCLES",
@@ -22727,7 +22727,7 @@
     }
   ],
   "snapshot_date": "2026-08-12",
-  "snapshot_label": "12 Aug 2026 (gold)",
+  "snapshot_label": "12 Aug 2026",
   "source_workbook": "2026-2027-INCOME-EXPENDITURE-ACCOUNT-8.12.26-gold.xlsx",
   "annual_expense_details": [
     {

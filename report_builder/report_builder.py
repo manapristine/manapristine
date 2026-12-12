@@ -902,8 +902,7 @@ def parse_account_workbook_filename(filename: str) -> tuple[str, str, str, str] 
         try:
             dt = datetime(year, int(month_s), int(day_s))
             sort_date = dt.strftime("%Y-%m-%d")
-            date_label = dt.strftime("%d %b %Y")
-            label = f"{date_label} ({variant})" if variant else date_label
+            label = dt.strftime("%d %b %Y")
         except ValueError:
             pass
     return fy_key, tag, sort_date, label
@@ -962,6 +961,16 @@ def discover_retro_workbooks(workbooks_config: dict[str, Any]) -> dict[str, list
             ),
             reverse=True,
         )
+        # Disambiguate only if multiple files in the same FY share the exact same publishing date
+        label_counts: dict[str, int] = {}
+        for item in items:
+            label_counts[item["label"]] = label_counts.get(item["label"], 0) + 1
+        seen_counts: dict[str, int] = {}
+        for item in items:
+            lbl = item["label"]
+            if label_counts[lbl] > 1:
+                seen_counts[lbl] = seen_counts.get(lbl, 0) + 1
+                item["label"] = f"{lbl} (#{seen_counts[lbl]})"
     return discovered
 
 

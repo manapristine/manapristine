@@ -13,7 +13,7 @@ class TestRetroSnapshots(unittest.TestCase):
         )
         self.assertEqual(
             parsed,
-            ("2026-27", "11.09.26-gold", "2026-11-09", "09 Nov 2026 (gold)"),
+            ("2026-27", "11.09.26-gold", "2026-11-09", "09 Nov 2026"),
         )
 
     def test_parse_account_workbook_filename_without_variant(self):
