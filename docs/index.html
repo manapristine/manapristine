@@ -95,9 +95,17 @@
     .masthead {
       display: flex;
       justify-content: space-between;
-      align-items: end;
+      align-items: center;
       gap: 16px;
-      padding: 10px 12px;
+      padding: 10px 14px;
+      flex-wrap: wrap;
+    }
+    .masthead-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-left: auto;
     }
     .brand {
       display: flex;
@@ -164,9 +172,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
     }
     .selected-flat {
       display: none;
+    }
+    .field {
+      min-width: 0;
     }
     .field label {
       display: none;
@@ -179,13 +192,15 @@
       font-size: 0.82rem;
       color: var(--ink);
       background: var(--select-bg);
+      max-width: 100%;
     }
     .flat-details {
       display: flex;
       align-items: center;
       gap: 8px;
       min-width: 0;
-      flex: 1;
+      flex: 1 1 280px;
+      flex-wrap: wrap;
     }
     .mini-card {
       padding: 4px 10px;
@@ -193,7 +208,9 @@
       border: 1px solid var(--line);
       background: var(--card-bg);
       min-width: 0;
-      white-space: nowrap;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
     .mini-card .label {
       display: inline;
@@ -207,8 +224,8 @@
       display: inline;
       font-size: 0.72rem;
       font-weight: 600;
-      word-break: break-word;
-      line-height: 1;
+      overflow-wrap: anywhere;
+      line-height: 1.25;
     }
     .actions {
       display: flex;
@@ -646,6 +663,11 @@
         flex-direction: column;
         align-items: start;
       }
+      .masthead-right {
+        width: 100%;
+        margin-left: 0;
+        justify-content: space-between;
+      }
       .meta {
         text-align: left;
         width: 100%;
@@ -857,8 +879,9 @@
             <span id="fy-subtitle"></span>
           </div>
         </div>
-        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+        <div class="masthead-right">
           <a href="library.html" class="btn" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); font-weight: 600; box-shadow: none;">📚 Community Library</a>
+          <button id="export-pdf" class="btn" type="button">Export Flat PDF</button>
           <div class="meta" id="meta">
             <div>
               <span class="label">Financial Year</span>
@@ -916,9 +939,6 @@
             <span class="label">Outstanding Status</span>
             <span class="value" id="closing-status-top"></span>
           </article>
-        </div>
-        <div class="actions">
-          <button id="export-pdf" class="btn" type="button">Export Flat PDF</button>
         </div>
       </section>
 
