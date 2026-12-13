@@ -569,7 +569,7 @@ def update_late_payment_fines(
 
         if exp_sname:
             ws_e = wb_data[exp_sname]
-            tot_exp_col = 19
+            tot_exp_col = 18
             header_e = [str(ws_e.cell(2, c).value).strip().upper() if ws_e.cell(2, c).value else "" for c in range(1, ws_e.max_column + 1)]
             for c_idx, h in enumerate(header_e, start=1):
                 if "TOTAL EXPENSE TO BE PAID" in h:
